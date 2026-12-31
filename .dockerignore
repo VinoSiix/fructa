@@ -1,0 +1,64 @@
+.git
+.github
+.fructa
+.pnpm-store
+node_modules
+**/node_modules
+coverage
+data
+tmp
+*.log
+packages/fructa-runner/dist
+packages/fructa-runner/dist-*
+packages/fructa-eval-kernel/dist
+packages/fructa-runner/runner/target
+packages/fructa-runner/devtools
+packages/fructa-runner/docs
+packages/fructa-runner/examples
+packages/fructa-runner/test
+packages/fructa-runner/test-fixtures
+packages/fructa-runner/test-support
+packages/fructa-runner/**/*.md
+packages/fructa-runner/**/*.spec.ts
+packages/fructa-runner/**/*.spec.tsx
+packages/fructa-runner/**/*.test.cjs
+packages/fructa-runner/**/*.test.cts
+packages/fructa-runner/**/*.test.js
+packages/fructa-runner/**/*.test.jsx
+packages/fructa-runner/**/*.test.mjs
+packages/fructa-runner/**/*.test.mts
+packages/fructa-runner/**/*.test.ts
+packages/fructa-runner/**/*.test.tsx
+packages/fructa-runner/runner/crates/*/tests
+packages/fructa-runner/scripts/*-smoke.mjs
+# The provider-pack builder imports these helpers during image builds.
+!packages/fructa-runner/scripts/kimi-provider-pack-smoke.mjs
+!packages/fructa-runner/scripts/antigravity-provider-pack-smoke.mjs
+# Exceptions (last match wins): the image build re-runs the runner's
+# generated-file drift checks, so their committed outputs and inputs must
+# survive the slimming above. 2026-09-04: the *.md rule stripped the
+# committed capability contract out of the context and every image build
+# on master failed its drift check — .github/docker-context-checks.Dockerfile
+# now guards this in PR CI.
+!packages/fructa-runner/generated/**
+!packages/fructa-runner/docs/capability-contract.md
+# check:runner-workflow-traceability access()es every regression test the
+# stress-traceability spec names — those are src/**/*.test.ts files, so
+# they must survive the *.test.ts rule above.
+!packages/fructa-runner/src/**/*.test.ts
+!packages/fructa-runner/src/**/*.test.tsx
+
+packages/grok-acp/bin
+tools/experimental
+
+# Images build their pinned Copilot assets instead of copying host binaries.
+/packages/fructa-runner/provider-assets/
+/server/provider-assets/
+
+!packages/fructa-runner/test/fixtures/kimi-profile-v*-identity.json
+
+!packages/fructa-runner/test/fixtures/grok-profile-v*-identity.json
+
+!packages/fructa-runner/test/fixtures/copilot-profile-v*-identity.json
+
+!packages/fructa-runner/test-fixtures/pi-acp/profile-v34-identity.json

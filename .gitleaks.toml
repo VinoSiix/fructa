@@ -1,0 +1,24 @@
+title = "Fructa gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic test fixtures, storybook mocks, and SHA-256 checksum manifests"
+paths = [
+  '''(^|/)(dist|target|node_modules)/''',
+  '''(?i)(^|/)(__tests__|tests|test|test-fixtures|fixtures|storybook|evals)/''',
+  '''(?i).(test|spec|stories).(ts|tsx|js|jsx|mjs|cjs)$''',
+  '''^doc/''',
+  '''^docs/''',
+  '''^maps/''',
+  '''^packages/fructa-runner/runner/crates/runner-core/src/durable/state.rs$''',
+  '''^packages/fructa-runner/runner/crates/runner-core/src/provider_events.rs$''',
+  '''^packages/plugins/sandbox-providers/exe-dev/src/plugin.ts$''',
+  '''^scripts/smoke/''',
+  '''^server/src/services/native-runtime/native-harness-filesystem-independence.ts$''',
+  '''^server/src/services/photon/owned-client.ts$''',
+  '''^ui/src/lib/task-views.ts$''',
+  '''^server/scripts/''',
+  '''^pnpm-lock.yaml$''',
+]

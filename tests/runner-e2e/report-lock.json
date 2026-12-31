@@ -1,0 +1,6 @@
+{
+  "inputSha256": "f8dddab7493e387bd16ec2349aa77c7a9d6e3b5f56d83cf99b05f5b31b4e415f",
+  "outputSha256": "f8dddab7493e387bd16ec2349aa77c7a9d6e3b5f56d83cf99b05f5b31b4e415f",
+  "patchSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "basis": "Admitted by a maintainer lockfile refresh after 05c17147f3 declared the CLI runtime deps (zod, rollup-plugin-typescript) and slimmed the npm pack. No correction is needed."
+}

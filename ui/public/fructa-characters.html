@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fructa — Character Lab</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #080909;
+    --panel: #101211;
+    --panel-2: #151816;
+    --line: #222624;
+    --ink: #f3f4f0;
+    --muted: #99a19b;
+    --accent: #ff6b2c;
+    --mono: "Paper Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans);
+    background-image: radial-gradient(1100px 500px at 78% -8%, rgba(255,107,44,.08), transparent 60%);
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    max-width: 1180px; margin: 0 auto; padding: 40px 24px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    font-family: var(--mono);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .brand svg { width: 24px; height: 24px; }
+  .meta { font-size: 11px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 24px 64px; }
+  .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; padding: 18px 0 26px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-family: var(--mono); font-size: clamp(26px, 4vw, 46px); line-height: 1.02; letter-spacing: -.02em; text-transform: uppercase; font-weight: 600; }
+  .hero p { max-width: 480px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 24px; }
+  .card { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.015), transparent 60%), var(--panel); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .card-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+  .tag { color: var(--accent); }
+  .stage { height: 250px; display: grid; place-items: center; position: relative; }
+  .stage::before { content: ""; position: absolute; inset: 18px; border: 1px dashed rgba(255,255,255,.06); border-radius: 4px; }
+  .stage svg { width: 200px; height: 200px; overflow: visible; filter: drop-shadow(0 24px 28px rgba(0,0,0,.5)); }
+  .card-body { padding: 14px 15px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  h2 { margin: 0; font-family: var(--mono); font-size: 17px; letter-spacing: .02em; text-transform: uppercase; }
+  .desc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .spec { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .swatches { display: flex; gap: 4px; }
+  .swatches i { width: 10px; height: 10px; border-radius: 99px; display: block; border: 1px solid rgba(255,255,255,.14); }
+  footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 40px; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; line-height: 1.6; }
+  @media (max-width: 700px) { .hero { flex-direction: column; align-items: flex-start; gap: 14px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 253 253" aria-hidden="true" fill="#ff6b2c"><path transform="translate(-6 -6)" d="M100.28 259.11 C96.92 258.93 93.90 258.72 93.56 258.63 C93.23 258.55 91.30 258.26 89.29 257.98 C84.96 257.40 82.03 256.92 79.62 256.40 C72.71 254.91 72.15 254.76 66.58 252.97 C64.91 252.44 63.40 252.00 63.24 252.00 C63.08 252.00 62.60 251.84 62.16 251.64 C61.73 251.44 60.31 250.92 59.00 250.48 C57.69 250.04 56.51 249.60 56.38 249.50 C56.24 249.39 55.84 249.23 55.50 249.13 C55.16 249.03 52.74 248.01 50.12 246.87 C44.78 244.52 40.67 242.46 36.38 239.99 C35.83 239.68 35.04 239.25 34.62 239.04 C33.04 238.26 25.61 233.36 22.04 230.76 C16.72 226.88 13.05 223.88 8.31 219.57 C6.70 218.10 6.00 217.29 6.00 216.90 C6.00 216.49 8.24 214.11 14.11 208.29 C18.56 203.87 22.36 200.25 22.54 200.26 C22.73 200.26 23.89 201.11 25.12 202.14 C32.77 208.53 35.04 210.26 41.02 214.27 C44.12 216.35 45.05 216.92 49.09 219.21 C52.82 221.32 59.73 224.63 63.38 226.06 C70.38 228.80 75.30 230.29 84.12 232.35 C86.62 232.93 90.12 233.48 97.38 234.42 C102.42 235.07 117.96 235.08 123.38 234.42 C127.71 233.90 132.16 233.18 135.38 232.48 C136.61 232.22 137.80 232.00 138.02 232.00 C138.24 232.00 139.14 231.79 140.02 231.53 C140.90 231.28 142.13 230.94 142.75 230.78 C143.37 230.63 144.63 230.28 145.56 230.00 C150.22 228.62 151.07 228.34 153.25 227.50 C153.87 227.26 155.05 226.81 155.88 226.51 C161.31 224.51 171.38 219.59 175.46 216.95 C175.83 216.71 176.46 216.33 176.88 216.10 C177.52 215.74 181.03 213.43 183.00 212.07 C184.52 211.01 189.03 207.53 190.62 206.17 C191.59 205.35 193.05 204.11 193.88 203.41 C196.54 201.16 203.60 193.96 206.07 190.96 C209.65 186.64 211.16 184.62 214.27 179.98 C216.19 177.12 216.35 176.88 217.00 175.75 C217.28 175.27 217.72 174.54 217.97 174.12 C219.03 172.39 219.70 171.17 221.64 167.38 C222.76 165.18 224.04 162.53 224.48 161.50 C224.92 160.47 225.43 159.29 225.62 158.88 C226.30 157.33 226.94 155.65 228.23 152.00 C230.75 144.85 233.30 133.64 234.14 126.00 C235.38 114.72 235.24 103.52 233.74 94.00 C232.74 87.63 232.66 87.24 231.47 82.38 C229.93 76.12 227.22 67.69 225.50 63.88 C225.38 63.60 224.92 62.53 224.49 61.50 C222.73 57.32 218.62 49.48 216.38 46.00 C211.70 38.72 208.41 34.43 202.14 27.42 C200.07 25.11 198.34 23.02 198.30 22.79 C198.21 22.27 214.02 6.41 214.74 6.30 C215.85 6.12 226.03 17.33 231.28 24.50 C232.73 26.49 236.49 32.12 237.61 34.00 C237.98 34.62 238.59 35.63 238.97 36.25 C240.54 38.82 243.32 44.19 245.24 48.38 C247.25 52.74 247.85 54.13 248.61 56.12 C248.98 57.09 249.38 58.10 249.50 58.38 C250.34 60.25 252.49 66.57 253.50 70.12 C253.81 71.22 254.21 72.63 254.39 73.25 C255.49 77.01 257.46 86.85 258.14 92.00 C258.87 97.55 258.97 98.73 259.25 105.35 C259.46 110.28 259.47 113.53 259.26 117.70 C259.00 123.11 258.55 128.97 258.37 129.25 C258.33 129.33 258.17 130.51 258.02 131.88 C257.87 133.25 257.59 135.16 257.39 136.12 C257.20 137.09 256.80 139.17 256.50 140.75 C255.46 146.33 253.30 154.46 251.51 159.58 C250.03 163.83 249.76 164.56 249.36 165.41 C249.16 165.85 249.00 166.30 248.99 166.41 C248.99 166.53 248.77 167.07 248.50 167.62 C248.23 168.18 248.01 168.72 248.01 168.83 C248.00 168.94 247.71 169.67 247.35 170.45 C246.99 171.24 246.47 172.38 246.19 173.00 C244.78 176.18 241.75 182.11 240.00 185.12 C239.68 185.68 239.30 186.35 239.14 186.62 C238.99 186.90 238.65 187.46 238.39 187.88 C238.13 188.29 237.67 189.02 237.37 189.50 C230.63 200.19 223.43 208.98 213.50 218.61 C208.13 223.83 198.74 231.24 192.06 235.55 C191.27 236.06 189.28 237.28 187.62 238.26 C185.97 239.24 184.46 240.14 184.25 240.26 C183.20 240.89 176.36 244.35 174.62 245.13 C173.80 245.50 172.68 246.01 172.12 246.26 C165.40 249.28 158.60 251.80 152.62 253.49 C151.53 253.80 150.18 254.21 149.62 254.39 C149.07 254.58 147.89 254.90 147.00 255.10 C146.11 255.30 144.81 255.59 144.12 255.75 C139.58 256.80 134.71 257.65 130.41 258.12 C128.51 258.33 126.87 258.55 126.77 258.61 C126.45 258.81 112.33 259.50 109.30 259.47 C107.69 259.45 103.63 259.29 100.28 259.11 Z M116.88 216.21 C115.52 215.29 114.40 213.85 114.01 212.50 C113.67 211.34 113.65 136.46 113.99 135.29 C114.32 134.13 115.78 132.43 117.10 131.65 C118.02 131.11 118.53 131.00 119.99 131.00 C123.04 131.00 122.07 130.22 136.97 144.74 C141.70 149.35 146.49 154.03 147.62 155.12 C148.74 156.22 154.43 161.79 160.27 167.49 C177.06 183.88 178.60 185.46 179.21 186.84 C179.96 188.55 179.94 190.65 179.15 192.20 C178.57 193.34 177.06 194.93 175.29 196.25 C174.83 196.59 174.15 197.10 173.79 197.39 C172.26 198.56 168.21 201.19 164.88 203.17 C162.56 204.55 158.27 206.71 155.25 208.03 C153.67 208.72 152.15 209.38 151.88 209.50 C150.60 210.07 149.26 210.59 148.00 211.01 C147.24 211.26 145.95 211.72 145.12 212.01 C142.21 213.07 136.32 214.65 132.25 215.46 C126.17 216.68 125.21 216.81 121.75 216.93 L118.12 217.05L116.88 216.21 Z M90.75 215.91 C86.07 215.11 79.34 213.45 75.38 212.11 C67.90 209.60 61.45 206.68 55.38 203.08 C51.48 200.78 50.64 200.24 48.18 198.50 C41.71 193.93 39.32 191.83 38.41 189.91 C37.80 188.62 37.89 186.62 38.63 185.03 C39.37 183.45 40.75 182.03 70.75 151.95 C89.15 133.50 91.27 131.46 92.57 130.88 C94.39 130.09 95.84 130.07 97.57 130.84 C99.07 131.50 100.62 133.17 101.01 134.54 C101.28 135.48 101.35 206.24 101.09 209.99 C100.94 212.03 100.83 212.45 100.15 213.45 C99.72 214.08 98.95 214.93 98.42 215.35 C97.53 216.06 97.33 216.11 95.05 216.17 C93.72 216.20 91.78 216.08 90.75 215.91 Z M187.62 177.46 C186.07 176.65 184.71 175.48 180.12 171.02 C177.79 168.74 174.41 165.47 172.62 163.76 C170.84 162.05 167.57 158.90 165.36 156.76 C161.43 152.95 159.68 151.28 153.62 145.50 C150.56 142.58 149.00 141.08 138.77 131.25 C135.55 128.16 132.51 125.11 132.01 124.47 C131.50 123.84 130.89 122.67 130.64 121.89 C130.21 120.51 130.21 120.39 130.63 118.81 C131.14 116.94 132.14 115.66 133.87 114.64 L134.96 114.00L173.62 114.00 L212.27 114.00L213.45 114.60 C214.85 115.32 215.75 116.23 216.51 117.71 C217.03 118.70 217.06 119.02 216.93 121.58 C216.85 123.12 216.66 124.94 216.52 125.62 C216.37 126.31 216.08 128.00 215.88 129.38 C214.97 135.52 214.26 138.39 211.86 145.62 C210.88 148.59 210.37 149.90 209.35 152.16 C209.16 152.60 209.00 153.01 209.00 153.08 C209.00 153.16 208.16 154.98 207.13 157.13 C205.55 160.42 204.54 162.30 202.12 166.46 C201.99 166.69 201.12 168.01 200.19 169.38 C196.09 175.47 195.31 176.37 193.38 177.29 C191.47 178.19 189.17 178.26 187.62 177.46 Z M133.09 101.01 C132.09 100.77 130.84 99.92 129.82 98.77 C128.20 96.94 128.16 93.92 129.73 91.67 C130.13 91.10 141.97 79.07 156.04 64.95 C183.98 36.91 182.78 38.00 185.68 38.00 C188.63 38.01 190.43 39.41 194.68 45.04 C198.06 49.52 200.65 53.40 202.97 57.48 C205.01 61.06 205.81 62.66 208.38 68.38 C209.03 69.81 210.04 72.43 211.23 75.75 C213.40 81.84 215.75 91.72 215.75 94.79 C215.75 97.08 214.64 98.99 212.50 100.41 L211.41 101.12L172.64 101.16 C151.32 101.19 133.52 101.12 133.09 101.01 Z"/></svg>
+    Fructa
+  </div>
+  <div class="meta">Character lab · 06 directions</div>
+</header>
+<div class="wrap">
+  <section class="hero">
+    <h1>Agents should be read<br/>at a glance.</h1>
+    <p>Six character directions for Fructa agents. Same rules everywhere: eyes and posture carry the state, no props, no tears, no tongues. A team view should stay quiet while twenty agents work.</p>
+  </section>
+  <div class="grid" id="grid"></div>
+</div>
+<footer>Prototype sheet · 2026-12-22 · drawn for Fructa; pair with the ClipLab avatar pipeline when one direction is picked.</footer>
+<script>
+const CHARACTERS = [
+  {
+    name: "Orb", tag: "baseline", shape: "Sphere",
+    desc: "The current Fructa species. One soft body, two dot eyes, a tiny smile. It disappears into a roster and wakes up in onboarding.",
+    use: "Default for every agent", colors: ["#ff6b2c", "#ffd08a", "#16110c"],
+    svg: `<defs><radialGradient id="g-orb" cx="35%" cy="28%" r="78%"><stop offset="0" stop-color="#ffc17e"/><stop offset=".48" stop-color="#ff6b2c"/><stop offset="1" stop-color="#9c2c10"/></radialGradient><linearGradient id="sh-orb" x1="0" y1="0" x2="1" y2="1"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>
+    <ellipse cx="100" cy="180" rx="54" ry="9" fill="#000" opacity=".4"/>
+    <circle cx="100" cy="108" r="62" fill="url(#g-orb)"/><circle cx="100" cy="108" r="62" fill="url(#sh-orb)"/>
+    <ellipse cx="76" cy="70" rx="20" ry="10" fill="#fff" opacity=".28" transform="rotate(-24 76 70)"/>
+    <circle cx="80" cy="108" r="7" fill="#15100c"/><circle cx="120" cy="108" r="7" fill="#15100c"/>
+    <path d="M89 128c6 6 16 6 22 0" fill="none" stroke="#15100c" stroke-width="4" stroke-linecap="round"/>`
+  },
+  {
+    name: "Prism", tag: "scout", shape: "Faceted diamond",
+    desc: "A kite-shaped scout with a flat top edge and one long visor slit. Built for agents that search, browse, and report back.",
+    use: "Research / browsing agents", colors: ["#5fd8ff", "#bff0ff", "#07182b"],
+    svg: `<defs><linearGradient id="g-prism" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7f6ff"/><stop offset=".5" stop-color="#5fd8ff"/><stop offset="1" stop-color="#1b6a99"/></linearGradient><linearGradient id="sh-prism" x1="0" y1="0" x2="1" y2="1"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient></defs>
+    <ellipse cx="100" cy="182" rx="48" ry="8" fill="#000" opacity=".42"/>
+    <path d="M100 28 164 92 142 170 58 170 36 92Z" fill="url(#g-prism)"/><path d="M100 28 164 92 142 170 58 170 36 92Z" fill="url(#sh-prism)"/>
+    <path d="M100 28 100 170M36 92 164 92M58 170 100 92 142 170" fill="none" stroke="#e9fbff" stroke-opacity=".35" stroke-width="2"/>
+    <rect x="69" y="101" width="62" height="16" rx="8" fill="#062033"/>
+    <circle cx="84" cy="109" r="4.5" fill="#bff0ff"/><circle cx="116" cy="109" r="4.5" fill="#bff0ff"/>
+    <path d="M93 142c5 3 9 3 14 0" fill="none" stroke="#062033" stroke-width="3.4" stroke-linecap="round"/>`
+  },
+  {
+    name: "Monolith", tag: "operator", shape: "Rounded slab",
+    desc: "Quiet, heavy, always-on. A tall slab with a recessed visor; the operator you give long-running jobs to.",
+    use: "Orchestrator / supervisor", colors: ["#b496ff", "#e3d8ff", "#100b20"],
+    svg: `<defs><linearGradient id="g-mono" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfbcff"/><stop offset=".55" stop-color="#8f6cf0"/><stop offset="1" stop-color="#3a2380"/></linearGradient><linearGradient id="g-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0716"/><stop offset="1" stop-color="#211343"/></linearGradient></defs>
+    <ellipse cx="100" cy="184" rx="46" ry="8" fill="#000" opacity=".42"/>
+    <rect x="52" y="32" width="96" height="142" rx="30" fill="url(#g-mono)"/>
+    <rect x="66" y="66" width="68" height="38" rx="19" fill="url(#g-visor)" stroke="#e3d8ff" stroke-opacity=".25" stroke-width="1.5"/>
+    <rect x="79" y="78" width="12" height="14" rx="6" fill="#d9c8ff"/><rect x="109" y="78" width="12" height="14" rx="6" fill="#d9c8ff"/>
+    <path d="M88 128h24" stroke="#221148" stroke-width="4" stroke-linecap="round"/>
+    <path d="M56 58c0-10 8-18 18-18h40" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>`
+  },
+  {
+    name: "Bloom", tag: "companion", shape: "Soft petal",
+    desc: "A warm, low, friendly blob with scalloped shoulders. Best for onboarding, chat, and anything customer-facing.",
+    use: "Onboarding + chat host", colors: ["#ff4f9a", "#ff8fc4", "#ffe07a"],
+    svg: `<defs><radialGradient id="g-bloom" cx="38%" cy="28%" r="82%"><stop offset="0" stop-color="#ffe6f2"/><stop offset=".38" stop-color="#ff7cb6"/><stop offset=".82" stop-color="#e33a86"/><stop offset="1" stop-color="#9b1b58"/></radialGradient></defs>
+    <ellipse cx="100" cy="184" rx="52" ry="8" fill="#000" opacity=".4"/>
+    <path d="M100 34c20-16 52-4 50 26 24 6 30 42 6 56 10 26-22 48-42 28-12 24-42 28-58 8-22 10-44-14-30-36-22-18-6-52 22-52 2-26 34-38 52-30Z" fill="url(#g-bloom)"/>
+    <ellipse cx="78" cy="72" rx="26" ry="12" fill="#fff" opacity=".25" transform="rotate(-18 78 72)"/>
+    <path d="M76 108c6-7 14-7 20 0M108 108c6-7 14-7 20 0" fill="none" stroke="#4a102b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M90 132c7 6 14 6 21 0" fill="none" stroke="#4a102b" stroke-width="4" stroke-linecap="round"/>`
+  },
+  {
+    name: "Drift", tag: "runner", shape: "Orbit ring",
+    desc: "A planet with a lifted ring and one trailing satellite. For bursty, parallel workers that fan out and merge.",
+    use: "Parallel task workers", colors: ["#35e2b1", "#9affd9", "#05231d"],
+    svg: `<defs><radialGradient id="g-drift" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#d6fff1"/><stop offset=".42" stop-color="#42e0b6"/><stop offset="1" stop-color="#0a5f52"/></radialGradient><linearGradient id="g-ring" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9affd9"/><stop offset="1" stop-color="#12856f"/></linearGradient></defs>
+    <ellipse cx="100" cy="184" rx="50" ry="8" fill="#000" opacity=".4"/>
+    <ellipse cx="100" cy="120" rx="80" ry="30" fill="none" stroke="url(#g-ring)" stroke-width="11" transform="rotate(-16 100 120)" opacity=".92"/>
+    <circle cx="100" cy="112" r="56" fill="url(#g-drift)"/>
+    <circle cx="80" cy="108" r="7" fill="#04211c"/><circle cx="120" cy="108" r="7" fill="#04211c"/>
+    <path d="M90 130c6 5 14 5 20 0" fill="none" stroke="#04211c" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="181" cy="96" r="8" fill="#9affd9"/><path d="M174 62c-18-4-42-2-58 4" fill="none" stroke="url(#g-ring)" stroke-width="11" stroke-linecap="round"/>`
+  },
+  {
+    name: "Pixel", tag: "archivist", shape: "8-bit node",
+    desc: "A deliberately chunky, grid-built archivist for monitoring, logs, and search. Short antennas, square eyes, one amber status cell.",
+    use: "Logs / monitoring agents", colors: ["#62ff9d", "#0d3b24", "#ffca5c"],
+    svg: `<defs><linearGradient id="g-px" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6ffc4"/><stop offset="1" stop-color="#2fbf72"/></linearGradient></defs>
+    <g shape-rendering="crispEdges">
+      <rect x="54" y="54" width="92" height="96" fill="url(#g-px)"/><rect x="46" y="70" width="108" height="64" fill="#3ad685"/>
+      <rect x="54" y="40" width="16" height="16" fill="#62ff9d"/><rect x="130" y="40" width="16" height="16" fill="#62ff9d"/>
+      <rect x="46" y="54" width="16" height="16" fill="#229c58"/><rect x="138" y="54" width="16" height="16" fill="#229c58"/>
+      <rect x="70" y="78" width="20" height="20" fill="#042414"/><rect x="110" y="78" width="20" height="20" fill="#042414"/>
+      <rect x="78" y="86" width="6" height="6" fill="#9dffc1"/><rect x="118" y="86" width="6" height="6" fill="#9dffc1"/>
+      <rect x="80" y="112" width="40" height="8" fill="#042414"/><rect x="88" y="104" width="24" height="8" fill="#042414"/>
+      <rect x="146" y="88" width="12" height="12" fill="#ffca5c"/><rect x="42" y="144" width="120" height="12" fill="#0b4d2f"/>
+    </g>
+    <rect x="60" y="158" width="84" height="6" fill="#000" opacity=".25"/>`
+  }
+];
+const grid = document.getElementById("grid");
+for (const c of CHARACTERS) {
+  const el = document.createElement("article");
+  el.className = "card";
+  el.innerHTML = `<div class="card-top"><span>${c.name}</span><span class="tag">${c.tag}</span></div>
+  <div class="stage"><svg viewBox="0 0 200 200" aria-label="${c.name} character concept">${c.svg}</svg></div>
+  <div class="card-body">
+    <h2>${c.name}</h2>
+    <p class="desc">${c.desc}</p>
+    <div class="spec"><span>${c.shape} · ${c.use}</span><span class="swatches">${c.colors.map(col => `<i style="background:${col}"></i>`).join("")}</span></div>
+  </div>`;
+  grid.appendChild(el);
+}
+</script>
+</body>
+</html>

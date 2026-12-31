@@ -1,0 +1,23 @@
+[Unit]
+Description=Fructa AI Agent Orchestrator
+Requires=fructa-db.service
+After=fructa-db.service
+
+[Container]
+Image=fructa-local
+ContainerName=fructa
+Pod=fructa.pod
+Volume=%h/.local/share/fructa:/fructa:Z
+Environment=HOST=0.0.0.0
+Environment=FRUCTA_HOME=/fructa
+Environment=FRUCTA_DEPLOYMENT_MODE=authenticated
+Environment=FRUCTA_DEPLOYMENT_EXPOSURE=private
+Environment=FRUCTA_PUBLIC_URL=http://localhost:3100
+EnvironmentFile=%h/.config/containers/systemd/fructa.env
+
+[Service]
+Restart=on-failure
+TimeoutStartSec=120
+
+[Install]
+WantedBy=default.target

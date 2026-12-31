@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant User
+    participant Fructa
+    participant Vault
+    participant Supabase
+    User->>Fructa: Select Supabase method and agent access
+    alt Hosted MCP browser sign-in
+        Fructa->>Supabase: Read protected resource and issuer metadata
+        Fructa->>Supabase: Register instance OAuth client
+        Fructa->>User: Open authorization URL
+        User->>Supabase: Choose organization and consent
+        Supabase->>Fructa: Instance callback with authorization code
+        Fructa->>Supabase: Exchange code with PKCE
+    else Personal access token
+        User->>Fructa: Enter token and optional or required project reference
+    end
+    Fructa->>Vault: Store selected grant credential
+    Fructa->>Supabase: MCP discovery or native project probe
+    User->>Fructa: Set action permissions
+    Fructa->>Fructa: Authorize agent run and selected grant
+    Fructa->>Vault: Resolve selected invocation credential
+    Fructa->>Supabase: Invoke permitted action
+    Fructa->>Fructa: Record bounded result and audit

@@ -1,0 +1,89 @@
+{
+  "name": "fructa",
+  "version": "0.3.1",
+  "description": "Fructa CLI — orchestrate AI agent teams to run a business",
+  "type": "module",
+  "bin": {
+    "fructa": "./dist/index.js",
+    "pc": "./dist/index.js"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./sdk": {
+      "types": "./dist/sdk.d.ts",
+      "import": "./dist/sdk.js",
+      "default": "./dist/sdk.js"
+    }
+  },
+  "keywords": [
+    "fructa",
+    "ai",
+    "agents",
+    "orchestration",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VinoSiix/fructa",
+    "directory": "cli"
+  },
+  "homepage": "https://github.com/VinoSiix/fructa",
+  "bugs": {
+    "url": "https://github.com/VinoSiix/fructa/issues"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "!dist/**/*.test.*",
+    "!dist/**/__tests__/**",
+    "!dist/tests/**"
+  ],
+  "bundleDependencies": [
+    "postgres",
+    "drizzle-orm"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "node --input-type=module -e \"import esbuild from 'esbuild'; import config, { emitSdkTypes } from './esbuild.config.mjs'; await esbuild.build(config); emitSdkTypes();\" && chmod +x dist/index.js",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "@fructa/adapter-claude-local": "workspace:*",
+    "@fructa/adapter-codex-local": "workspace:*",
+    "@fructa/adapter-cursor-cloud": "workspace:*",
+    "@fructa/adapter-cursor-local": "workspace:*",
+    "@fructa/adapter-gemini-local": "workspace:*",
+    "@fructa/adapter-grok-local": "workspace:*",
+    "@fructa/adapter-kimi-local": "workspace:*",
+    "@fructa/adapter-opencode-local": "workspace:*",
+    "@fructa/adapter-pi-local": "workspace:*",
+    "@fructa/adapter-openclaw-gateway": "workspace:*",
+    "@fructa/adapter-utils": "workspace:*",
+    "@fructa/db": "workspace:*",
+    "@fructa/server": "workspace:*",
+    "@fructa/shared": "workspace:*",
+    "@fructa/hermes-fructa-adapter": "workspace:*",
+    "drizzle-orm": "0.45.2",
+    "dotenv": "^17.4.2",
+    "commander": "^15.0.0",
+    "zod": "^4.6.6",
+    "@rollup/plugin-typescript": "^12.1.2",
+    "embedded-postgres": "^18.1.0-beta.16",
+    "picocolors": "^1.1.1",
+    "postgres": "3.4.9"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=24.11.0"
+  }
+}

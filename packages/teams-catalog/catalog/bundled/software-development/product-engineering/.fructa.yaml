@@ -1,0 +1,5 @@
+schema: fructa/v1
+agents:
+  cto:
+    permissions:
+      canCreateAgents: true

@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "id": "mcp:fructaMe",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaMe",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L316:fructame",
+      "primaryDisposition": "control_plane_owned",
+      "semanticOperation": "injected_actor_context",
+      "expectedMockState": "runtime_decision_record"
+    },
+    {
+      "id": "mcp:fructaInboxLite",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaInboxLite",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L322:fructainboxlite",
+      "primaryDisposition": "control_plane_owned",
+      "semanticOperation": "runner_work_selection",
+      "expectedMockState": "runtime_decision_record"
+    },
+    {
+      "id": "mcp:fructaListAgents",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaListAgents",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L328:fructalistagents",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "list_agents",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaListSkills",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaListSkills",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L334:fructalistskills",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "list_company_skills",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaGetAgent",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaGetAgent",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L340:fructagetagent",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "get_agent",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaListIssues",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaListIssues",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L349:fructalistissues",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "search_tasks",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaGetIssue",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaGetIssue",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L364:fructagetissue",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "get_task_context",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaGetHeartbeatContext",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaGetHeartbeatContext",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L370:fructagetheartbeatcontext",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "get_task_context",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaListComments",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaListComments",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L379:fructalistcomments",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "get_task_history",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaGetComment",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaGetComment",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L392:fructagetcomment",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "get_task_history",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaListIssueApprovals",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaListIssueApprovals",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L399:fructalistissueapprovals",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "get_task_context",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaListDocuments",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaListDocuments",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L405:fructalistdocuments",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "list_documents",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaGetDocument",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaGetDocument",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L411:fructagetdocument",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "read_document",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaListDocumentRevisions",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaListDocumentRevisions",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L418:fructalistdocumentrevisions",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "list_document_revisions",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaListProjects",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaListProjects",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L428:fructalistprojects",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "list_projects",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaGetProject",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaGetProject",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L434:fructagetproject",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "get_project",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaGetIssueWorkspaceRuntime",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaGetIssueWorkspaceRuntime",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L443:fructagetissueworkspaceruntime",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "get_workspace_runtime",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaControlIssueWorkspaceServices",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaControlIssueWorkspaceServices",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L449:fructacontrolissueworkspaceservices",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "control_workspace_service",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaWaitForIssueWorkspaceService",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaWaitForIssueWorkspaceService",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L466:fructawaitforissueworkspaceservice",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "wait_for_workspace_service",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaListGoals",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaListGoals",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L492:fructalistgoals",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "list_goals",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaGetGoal",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaGetGoal",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L498:fructagetgoal",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "get_goal",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaListApprovals",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaListApprovals",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L504:fructalistapprovals",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "list_approvals",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaCreateApproval",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaCreateApproval",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L513:fructacreateapproval",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "request_approval",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaGetApproval",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaGetApproval",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L522:fructagetapproval",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "get_approval",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaGetApprovalIssues",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaGetApprovalIssues",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L528:fructagetapprovalissues",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "get_approval_context",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaListApprovalComments",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaListApprovalComments",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L534:fructalistapprovalcomments",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "get_approval_context",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaCreateIssue",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaCreateIssue",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L540:fructacreateissue",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "create_task",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaUpdateIssue",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaUpdateIssue",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L547:fructaupdateissue",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "semantic_task_disposition",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaCheckoutIssue",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaCheckoutIssue",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L554:fructacheckoutissue",
+      "primaryDisposition": "control_plane_owned",
+      "semanticOperation": "atomic_checkout",
+      "expectedMockState": "runtime_decision_record"
+    },
+    {
+      "id": "mcp:fructaReleaseIssue",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaReleaseIssue",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L566:fructareleaseissue",
+      "primaryDisposition": "control_plane_owned",
+      "semanticOperation": "runtime_release",
+      "expectedMockState": "runtime_decision_record"
+    },
+    {
+      "id": "mcp:fructaAddComment",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaAddComment",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L572:fructaaddcomment",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "report_progress",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaSuggestTasks",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaSuggestTasks",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L579:fructasuggesttasks",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "request_human_input",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaAskUserQuestions",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaAskUserQuestions",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L591:fructaaskuserquestions",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "request_human_input",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaRequestConfirmation",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaRequestConfirmation",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L603:fructarequestconfirmation",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "request_human_input",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaRequestCheckboxConfirmation",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaRequestCheckboxConfirmation",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L615:fructarequestcheckboxconfirmation",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "request_human_input",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaRequestDecisionView",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaRequestDecisionView",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L627:fructarequestdecisionview",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "request_human_input",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaUpsertIssueDocument",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaUpsertIssueDocument",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L639:fructaupsertissuedocument",
+      "primaryDisposition": "always_agent_tool",
+      "semanticOperation": "write_document",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaRestoreIssueDocumentRevision",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaRestoreIssueDocumentRevision",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L650:fructarestoreissuedocumentrevision",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "restore_document_revision",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaLinkIssueApproval",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaLinkIssueApproval",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L665:fructalinkissueapproval",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "link_approval",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaUnlinkIssueApproval",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaUnlinkIssueApproval",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L674:fructaunlinkissueapproval",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "unlink_approval",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaApprovalDecision",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaApprovalDecision",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L684:fructaapprovaldecision",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "decide_approval",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaAddApprovalComment",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaAddApprovalComment",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L706:fructaaddapprovalcomment",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "comment_on_approval",
+      "expectedMockState": "operation_result"
+    },
+    {
+      "id": "mcp:fructaApiRequest",
+      "kind": "legacy_mcp_tool",
+      "name": "fructaApiRequest",
+      "sourceAnchor": "packages/mcp-server/src/tools.ts#L715:fructaapirequest",
+      "primaryDisposition": "optional_agent_tool",
+      "semanticOperation": "test_only_api_escape_hatch",
+      "expectedMockState": "operation_result"
+    }
+  ]
+}

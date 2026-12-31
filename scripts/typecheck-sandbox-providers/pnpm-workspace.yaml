@@ -1,0 +1,39 @@
+# Sandbox providers stay out of the root workspace, and most of them must not
+# commit a lockfile: scripts/build-standalone-public-packages.mjs uses a frozen
+# install when one exists. This workspace pins their dependencies in one lockfile
+# for scripts/typecheck-test-programs.mjs, without changing how they are released.
+#
+# List each provider by its full path. Do not use a glob such as
+# ../../packages/plugins/sandbox-providers/*. Dependabot updates this workspace
+# (see .github/dependabot.yml), and it does not expand a glob that starts with
+# ../, so it would not see the providers. Daytona is not listed: it has its own
+# lockfile and its own Dependabot entry, and scripts/typecheck-test-programs.mjs
+# installs it from that lockfile (LOCKED_PROVIDERS). A test checks that this list
+# matches SANDBOX_PROVIDERS without LOCKED_PROVIDERS.
+packages:
+  - ../../packages/plugins/sandbox-providers/boxd
+  - ../../packages/plugins/sandbox-providers/cloudflare
+  - ../../packages/plugins/sandbox-providers/cloudflare/bridge-template
+  - ../../packages/plugins/sandbox-providers/createos
+  - ../../packages/plugins/sandbox-providers/e2b
+  - ../../packages/plugins/sandbox-providers/exe-dev
+  - ../../packages/plugins/sandbox-providers/kubernetes
+  - ../../packages/plugins/sandbox-providers/modal
+  - ../../packages/plugins/sandbox-providers/novita
+
+# CreateOS declares tar ^8.0.2. This pin makes the lockfile refresh resolve
+# CreateOS's tar to 8.2.3, a release past the refresh's 3-day release-age gate.
+# The other overrides set security floors for transitive dependencies.
+# pnpm 9 reads
+# package.json#pnpm.overrides; scripts/__tests__/pnpm-overrides-sync.test.mjs
+# keeps the two equal.
+overrides:
+  "@fructa/plugin-createos>tar": "8.2.3"
+  "tar@<8.2.1": "8.2.3"
+  "ws@>=8.0.0 <9.0.0": "8.23.4"
+  "vite@>=7.0.0 <8.0.0": "7.3.8"
+  "js-yaml@>=4.0.0 <4.3.3": "^4.3.3"
+  "hono@>=4.0.0 <4.13.26": "^4.13.26"
+  "glob@>=9.0.0 <15.0.14": "15.0.14"
+  "minimatch@>=11.0.0 <11.0.25": "^11.0.25"
+  "@isaacs/nonrecursive-glob-match@<1.1.11": "^1.1.11"

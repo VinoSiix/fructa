@@ -1,0 +1,375 @@
+diff --git a/build/src/channel-credentials.js b/build/src/channel-credentials.js
+index 77399529..869ed5fe 100644
+--- a/build/src/channel-credentials.js
++++ b/build/src/channel-credentials.js
+@@ -167,7 +167,8 @@ function getConnectionOptions(secureContext, verifyOptions, channelTarget, optio
+     return connectionOptions;
+ }
+ class SecureConnectorImpl {
+-    constructor(connectionOptions, callCredentials) {
++    constructor(connectionOptions, callCredentials, transportOwner) {
++        this.transportOwner = transportOwner;
+         this.connectionOptions = connectionOptions;
+         this.callCredentials = callCredentials;
+     }
+@@ -188,6 +189,10 @@ class SecureConnectorImpl {
+             tlsSocket.on('error', (error) => {
+                 reject(error);
+             });
++            if (this.transportOwner) {
++                tlsSocket.once('close', () => reject(new Error('Owned TLS socket closed before handshake completion')));
++                this.transportOwner.socket(tlsSocket);
++            }
+         });
+     }
+     waitForReady() {
+@@ -222,7 +227,7 @@ class SecureChannelCredentialsImpl extends ChannelCredentials {
+     }
+     _createSecureConnector(channelTarget, options, callCredentials) {
+         const connectionOptions = getConnectionOptions(this.secureContext, this.verifyOptions, channelTarget, options);
+-        return new SecureConnectorImpl(connectionOptions, callCredentials !== null && callCredentials !== void 0 ? callCredentials : call_credentials_1.CallCredentials.createEmpty());
++        return new SecureConnectorImpl(connectionOptions, callCredentials !== null && callCredentials !== void 0 ? callCredentials : call_credentials_1.CallCredentials.createEmpty(), options['grpc-node.transport_owner']);
+     }
+ }
+ class CertificateProviderChannelCredentialsImpl extends ChannelCredentials {
+diff --git a/build/src/channel-options.d.ts b/build/src/channel-options.d.ts
+index e3b45848..ec4086e1 100644
+--- a/build/src/channel-options.d.ts
++++ b/build/src/channel-options.d.ts
+@@ -2,7 +2,16 @@ import { CompressionAlgorithms } from './compression-algorithms';
+ /**
+  * An interface that contains options used when initializing a Channel instance.
+  */
++/** Opt-in ownership for a private channel pool. Default channels are unchanged. */
++export interface TransportResourceOwner {
++  readonly signal: AbortSignal;
++  pending(operation: Promise<unknown>): void;
++  socket(socket: import('net').Socket): void;
++  session(session: import('http2').ClientHttp2Session): void;
++  request(request: import('http').ClientRequest): void;
++}
+ export interface ChannelOptions {
++    'grpc-node.transport_owner'?: TransportResourceOwner;
+     'grpc.ssl_target_name_override'?: string;
+     'grpc.primary_user_agent'?: string;
+     'grpc.secondary_user_agent'?: string;
+@@ -59,6 +68,7 @@ export declare const recognizedOptions: {
+     'grpc.initial_reconnect_backoff_ms': boolean;
+     'grpc.max_reconnect_backoff_ms': boolean;
+     'grpc.use_local_subchannel_pool': boolean;
++    'grpc-node.transport_owner': boolean;
+     'grpc.max_send_message_length': boolean;
+     'grpc.max_receive_message_length': boolean;
+     'grpc.enable_http_proxy': boolean;
+diff --git a/build/src/channel-options.js b/build/src/channel-options.js
+index c6aaa950..0b7151ed 100644
+--- a/build/src/channel-options.js
++++ b/build/src/channel-options.js
+@@ -35,6 +35,7 @@ exports.recognizedOptions = {
+     'grpc.initial_reconnect_backoff_ms': true,
+     'grpc.max_reconnect_backoff_ms': true,
+     'grpc.use_local_subchannel_pool': true,
++    'grpc-node.transport_owner': true,
+     'grpc.max_send_message_length': true,
+     'grpc.max_receive_message_length': true,
+     'grpc.enable_http_proxy': true,
+diff --git a/build/src/http_proxy.js b/build/src/http_proxy.js
+index 114017cd..edd9463c 100644
+--- a/build/src/http_proxy.js
++++ b/build/src/http_proxy.js
+@@ -226,13 +226,26 @@ function getProxiedConnection(address, channelOptions) {
+                 Buffer.from(channelOptions['grpc.http_connect_creds']).toString('base64');
+     }
+     options.headers = headers;
++    if (channelOptions['grpc-node.transport_owner']) options.signal = channelOptions['grpc-node.transport_owner'].signal;
+     const proxyAddressString = (0, subchannel_address_1.subchannelAddressToString)(address);
+     trace('Using proxy ' + proxyAddressString + ' to connect to ' + options.path);
+     return new Promise((resolve, reject) => {
+         const request = http.request(options);
++        const owner = channelOptions['grpc-node.transport_owner'];
++        if (owner) {
++            request.once('socket', socket => owner.socket(socket));
++            request.once('close', () => reject(new Error('Owned proxy request closed')));
++            owner.request(request);
++        }
+         request.once('connect', (res, socket, head) => {
+             request.removeAllListeners();
+             socket.removeAllListeners();
++            if (owner) {
++                owner.request(request);
++                owner.socket(socket);
++                request.once('error', reject);
++                request.once('close', () => reject(new Error('Owned proxy request closed')));
++            }
+             if (res.statusCode === 200) {
+                 trace('Successfully connected to ' +
+                     options.path +
+@@ -262,6 +275,7 @@ function getProxiedConnection(address, channelOptions) {
+         });
+         request.once('error', err => {
+             request.removeAllListeners();
++            if (owner) owner.request(request);
+             (0, logging_1.log)(constants_1.LogVerbosity.ERROR, 'Failed to connect to proxy ' +
+                 proxyAddressString +
+                 ' with error ' +
+diff --git a/build/src/transport.js b/build/src/transport.js
+index c484d299..ba20a4d4 100644
+--- a/build/src/transport.js
++++ b/build/src/transport.js
+@@ -535,7 +535,8 @@ class Http2SubchannelConnector {
+         if (this.isShutdown) {
+             return Promise.reject();
+         }
+-        if (secureConnectResult.socket.closed) {
++        options['grpc-node.transport_owner']?.signal.throwIfAborted();
++            if (secureConnectResult.socket.closed) {
+             return Promise.reject('Connection closed before starting HTTP/2 handshake');
+         }
+         return new Promise((resolve, reject) => {
+@@ -613,6 +614,7 @@ class Http2SubchannelConnector {
+                     }
+                 }
+                 session.removeAllListeners();
++            options['grpc-node.transport_owner']?.session(session);
+                 secureConnectResult.socket.removeListener('close', closeHandler);
+                 secureConnectResult.socket.removeListener('error', errorHandler);
+                 resolve(new Http2Transport(session, address, options, remoteName));
+@@ -622,10 +624,13 @@ class Http2SubchannelConnector {
+             session.once('error', errorHandler);
+             secureConnectResult.socket.once('close', closeHandler);
+             secureConnectResult.socket.once('error', errorHandler);
++            options['grpc-node.transport_owner']?.session(session);
+         });
+     }
+     tcpConnect(address, options) {
+-        return (0, http_proxy_1.getProxiedConnection)(address, options).then(proxiedSocket => {
++        options['grpc-node.transport_owner']?.signal.throwIfAborted();
++            return (0, http_proxy_1.getProxiedConnection)(address, options).then(proxiedSocket => {
++            options['grpc-node.transport_owner']?.signal.throwIfAborted();
+             if (proxiedSocket) {
+                 return proxiedSocket;
+             }
+@@ -644,11 +649,19 @@ class Http2SubchannelConnector {
+                     });
+                     socket.once('close', closeCallback);
+                     socket.once('error', errorCallback);
++            options['grpc-node.transport_owner']?.socket(socket);
+                 });
+             }
+         });
+     }
+-    async connect(address, secureConnector, options) {
++    connect(address, secureConnector, options) {
++        const owner = options['grpc-node.transport_owner'];
++        if (owner && options['grpc.use_local_subchannel_pool'] !== 1) return Promise.reject(new Error('Owned transport requires a private subchannel pool'));
++        const operation = this.connectOwned(address, secureConnector, options);
++        owner?.pending(operation);
++        return operation;
++    }
++    async connectOwned(address, secureConnector, options) {
+         if (this.isShutdown) {
+             return Promise.reject();
+         }
+@@ -659,16 +672,20 @@ class Http2SubchannelConnector {
+             if (this.traceEnabled) {
+                 this.trace(addressString + ' Waiting for secureConnector to be ready');
+             }
++            options['grpc-node.transport_owner']?.signal.throwIfAborted();
+             await secureConnector.waitForReady();
++            options['grpc-node.transport_owner']?.signal.throwIfAborted();
+             if (this.traceEnabled) {
+                 this.trace(addressString + ' secureConnector is ready');
+             }
+             tcpConnection = await this.tcpConnect(address, options);
++            options['grpc-node.transport_owner']?.signal.throwIfAborted();
+             tcpConnection.setNoDelay();
+             if (this.traceEnabled) {
+                 this.trace(addressString + ' Established TCP connection');
+             }
+             secureConnectResult = await secureConnector.connect(tcpConnection);
++            options['grpc-node.transport_owner']?.signal.throwIfAborted();
+             if (this.traceEnabled) {
+                 this.trace(addressString + ' Established secure connection');
+             }
+diff --git a/src/channel-credentials.ts b/src/channel-credentials.ts
+index be67cc0b..24db6cbc 100644
+--- a/src/channel-credentials.ts
++++ b/src/channel-credentials.ts
+@@ -247,7 +247,7 @@ function getConnectionOptions(secureContext: SecureContext, verifyOptions: Verif
+ }
+ 
+ class SecureConnectorImpl implements SecureConnector {
+-  constructor(private connectionOptions: ConnectionOptions, private callCredentials: CallCredentials) {
++  constructor(private connectionOptions: ConnectionOptions, private callCredentials: CallCredentials, private transportOwner?: ChannelOptions['grpc-node.transport_owner']) {
+   }
+   connect(socket: Socket): Promise<SecureConnectResult> {
+     const tlsConnectOptions: ConnectionOptions = {
+@@ -268,6 +268,10 @@ class SecureConnectorImpl implements SecureConnector {
+       tlsSocket.on('error', (error: Error) => {
+         reject(error);
+       });
++            if (this.transportOwner) {
++                tlsSocket.once('close', () => reject(new Error('Owned TLS socket closed before handshake completion')));
++                this.transportOwner.socket(tlsSocket);
++            }
+     });
+   }
+   waitForReady(): Promise<void> {
+@@ -306,7 +310,7 @@ class SecureChannelCredentialsImpl extends ChannelCredentials {
+   }
+   _createSecureConnector(channelTarget: GrpcUri, options: ChannelOptions, callCredentials?: CallCredentials): SecureConnector {
+     const connectionOptions = getConnectionOptions(this.secureContext, this.verifyOptions, channelTarget, options);
+-    return new SecureConnectorImpl(connectionOptions, callCredentials ?? CallCredentials.createEmpty());
++    return new SecureConnectorImpl(connectionOptions, callCredentials ?? CallCredentials.createEmpty(), options['grpc-node.transport_owner']);
+   }
+ }
+ 
+diff --git a/src/channel-options.ts b/src/channel-options.ts
+index e001e085..ac7de5b3 100644
+--- a/src/channel-options.ts
++++ b/src/channel-options.ts
+@@ -20,7 +20,16 @@ import { CompressionAlgorithms } from './compression-algorithms';
+ /**
+  * An interface that contains options used when initializing a Channel instance.
+  */
++/** Opt-in ownership for a private channel pool. Default channels are unchanged. */
++export interface TransportResourceOwner {
++  readonly signal: AbortSignal;
++  pending(operation: Promise<unknown>): void;
++  socket(socket: import('net').Socket): void;
++  session(session: import('http2').ClientHttp2Session): void;
++  request(request: import('http').ClientRequest): void;
++}
+ export interface ChannelOptions {
++    'grpc-node.transport_owner'?: TransportResourceOwner;
+   'grpc.ssl_target_name_override'?: string;
+   'grpc.primary_user_agent'?: string;
+   'grpc.secondary_user_agent'?: string;
+@@ -87,6 +96,7 @@ export const recognizedOptions = {
+   'grpc.initial_reconnect_backoff_ms': true,
+   'grpc.max_reconnect_backoff_ms': true,
+   'grpc.use_local_subchannel_pool': true,
++    'grpc-node.transport_owner': true,
+   'grpc.max_send_message_length': true,
+   'grpc.max_receive_message_length': true,
+   'grpc.enable_http_proxy': true,
+diff --git a/src/http_proxy.ts b/src/http_proxy.ts
+index 5f58c1d3..932a6494 100644
+--- a/src/http_proxy.ts
++++ b/src/http_proxy.ts
+@@ -259,13 +259,26 @@ export function getProxiedConnection(
+       );
+   }
+   options.headers = headers;
++    if (channelOptions['grpc-node.transport_owner']) options.signal = channelOptions['grpc-node.transport_owner'].signal;
+   const proxyAddressString = subchannelAddressToString(address);
+   trace('Using proxy ' + proxyAddressString + ' to connect to ' + options.path);
+   return new Promise<Socket | null>((resolve, reject) => {
+     const request = http.request(options);
++        const owner = channelOptions['grpc-node.transport_owner'];
++        if (owner) {
++            request.once('socket', socket => owner.socket(socket));
++            request.once('close', () => reject(new Error('Owned proxy request closed')));
++            owner.request(request);
++        }
+     request.once('connect', (res, socket, head) => {
+       request.removeAllListeners();
+       socket.removeAllListeners();
++            if (owner) {
++                owner.request(request);
++                owner.socket(socket);
++                request.once('error', reject);
++                request.once('close', () => reject(new Error('Owned proxy request closed')));
++            }
+       if (res.statusCode === 200) {
+         trace(
+           'Successfully connected to ' +
+@@ -301,6 +314,7 @@ export function getProxiedConnection(
+     });
+     request.once('error', err => {
+       request.removeAllListeners();
++            if (owner) owner.request(request);
+       log(
+         LogVerbosity.ERROR,
+         'Failed to connect to proxy ' +
+diff --git a/src/transport.ts b/src/transport.ts
+index dd50eb84..c8230fd8 100644
+--- a/src/transport.ts
++++ b/src/transport.ts
+@@ -724,7 +724,8 @@ export class Http2SubchannelConnector implements SubchannelConnector {
+       return Promise.reject();
+     }
+ 
+-    if (secureConnectResult.socket.closed) {
++    options['grpc-node.transport_owner']?.signal.throwIfAborted();
++      if (secureConnectResult.socket.closed) {
+       return Promise.reject('Connection closed before starting HTTP/2 handshake');
+     }
+ 
+@@ -803,6 +804,7 @@ export class Http2SubchannelConnector implements SubchannelConnector {
+         }
+ 
+         session.removeAllListeners();
++      options['grpc-node.transport_owner']?.session(session);
+         secureConnectResult.socket.removeListener('close', closeHandler);
+         secureConnectResult.socket.removeListener('error', errorHandler);
+         resolve(new Http2Transport(session, address, options, remoteName));
+@@ -812,11 +814,14 @@ export class Http2SubchannelConnector implements SubchannelConnector {
+       session.once('error', errorHandler);
+       secureConnectResult.socket.once('close', closeHandler);
+       secureConnectResult.socket.once('error', errorHandler);
++      options['grpc-node.transport_owner']?.session(session);
+     });
+   }
+ 
+   private tcpConnect(address: SubchannelAddress, options: ChannelOptions): Promise<Socket> {
+-    return getProxiedConnection(address, options).then(proxiedSocket => {
++    options['grpc-node.transport_owner']?.signal.throwIfAborted();
++      return getProxiedConnection(address, options).then(proxiedSocket => {
++      options['grpc-node.transport_owner']?.signal.throwIfAborted();
+       if (proxiedSocket) {
+         return proxiedSocket;
+       } else {
+@@ -834,12 +839,20 @@ export class Http2SubchannelConnector implements SubchannelConnector {
+           });
+           socket.once('close', closeCallback);
+           socket.once('error', errorCallback);
++      options['grpc-node.transport_owner']?.socket(socket);
+         });
+       }
+     });
+   }
+ 
+-  async connect(
++  connect(address: SubchannelAddress, secureConnector: SecureConnector, options: ChannelOptions): Promise<Http2Transport> {
++    const owner = options['grpc-node.transport_owner'];
++    if (owner && options['grpc.use_local_subchannel_pool'] !== 1) return Promise.reject(new Error('Owned transport requires a private subchannel pool'));
++    const operation = this.connectOwned(address, secureConnector, options);
++    owner?.pending(operation);
++    return operation;
++  }
++  private async connectOwned(
+     address: SubchannelAddress,
+     secureConnector: SecureConnector,
+     options: ChannelOptions
+@@ -854,16 +867,20 @@ export class Http2SubchannelConnector implements SubchannelConnector {
+       if (this.traceEnabled) {
+         this.trace(addressString + ' Waiting for secureConnector to be ready');
+       }
++      options['grpc-node.transport_owner']?.signal.throwIfAborted();
+       await secureConnector.waitForReady();
++      options['grpc-node.transport_owner']?.signal.throwIfAborted();
+       if (this.traceEnabled) {
+         this.trace(addressString + ' secureConnector is ready');
+       }
+       tcpConnection = await this.tcpConnect(address, options);
++      options['grpc-node.transport_owner']?.signal.throwIfAborted();
+       tcpConnection.setNoDelay();
+       if (this.traceEnabled) {
+         this.trace(addressString + ' Established TCP connection');
+       }
+       secureConnectResult = await secureConnector.connect(tcpConnection);
++      options['grpc-node.transport_owner']?.signal.throwIfAborted();
+       if (this.traceEnabled) {
+         this.trace(addressString + ' Established secure connection');
+       }

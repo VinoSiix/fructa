@@ -1,0 +1,14 @@
+{
+  "name": "fructa",
+  "version": "0.1.0",
+  "description": "Review your team, delegate work and retrieve durable results in Fructa.",
+  "author": {
+    "name": "Fructa",
+    "url": "https://fructa.ing"
+  },
+  "homepage": "https://fructa.ing",
+  "repository": "https://github.com/VinoSiix/fructa",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

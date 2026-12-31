@@ -1,0 +1,23 @@
+{
+  "name": "fructa-pi-runtime-distribution",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@agentclientprotocol/sdk": "0.26.0",
+    "@earendil-works/pi-coding-agent": "1.7.0",
+    "pi-acp": "0.0.33",
+    "zod": "3.25.76"
+  },
+  "overrides": {
+    "@isaacs/nonrecursive-glob-match": "1.1.14",
+    "brace-expansion": "5.1.6",
+    "cross-spawn": "7.1.2",
+    "minimatch": "11.0.31",
+    "semver": "7.8.6",
+    "ws": "8.23.4"
+  },
+  "engines": {
+    "node": ">=24.11.0"
+  }
+}

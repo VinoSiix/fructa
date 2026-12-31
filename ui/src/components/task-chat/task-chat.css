@@ -1,0 +1,375 @@
+
+
+.fructa-app-shell:is([data-mobile="true"], [data-keyboard-open="true"]):has([data-task-chat-shell]) #main-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.fructa-app-shell[data-mobile="true"]:has([data-task-chat-shell]) #main-content {
+  padding-bottom: var(--tc-composer-visible-nav-offset);
+}
+
+.fructa-app-shell[data-mobile="true"][data-keyboard-open="true"]:has([data-task-chat-shell]) #main-content {
+  padding-bottom: 0;
+}
+
+.fructa-app-shell[data-mobile="true"]:not([data-keyboard-open="true"]):has([data-task-chat-shell]) #main-content {
+  transition: padding-bottom var(--mobile-nav-motion-duration, var(--motion-mobile-nav-enter)) var(--mobile-nav-motion-ease, var(--motion-ease-out-expo));
+}
+
+.fructa-app-shell[data-mobile="true"]:not([data-keyboard-open="true"]) #main-content [data-task-chat-shell] [data-testid="task-chat-composer-dock"] {
+  transition:
+    margin-bottom var(--mobile-nav-motion-duration, var(--motion-mobile-nav-enter)) var(--mobile-nav-motion-ease, var(--motion-ease-out-expo)),
+    visibility 0s;
+}
+
+.fructa-app-shell[data-mobile="true"]:not([data-keyboard-open="true"]):has([data-task-chat-shell]) #main-content[data-mobile-nav="hidden"] {
+  padding-bottom: 0;
+}
+
+.fructa-app-shell[data-mobile="true"]:not([data-keyboard-open="true"]) #main-content[data-mobile-nav="hidden"] [data-task-chat-shell] [data-testid="task-chat-composer-dock"] {
+  margin-bottom: calc(-1 * var(--task-composer-dock-height, 0px));
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    margin-bottom var(--mobile-nav-motion-duration, var(--motion-mobile-nav-exit)) var(--mobile-nav-motion-ease, var(--motion-ease-standard)),
+    visibility 0s linear var(--mobile-nav-motion-duration, var(--motion-mobile-nav-exit));
+}
+
+.fructa-app-shell[data-mobile="true"]:not([data-keyboard-open="true"]) #main-content[data-mobile-nav="hidden"] [data-task-chat-shell] [data-testid="task-chat-scroller"] ~ button {
+  bottom: calc(var(--sz-safe-bottom) + var(--spacing) * 3);
+}
+
+[data-testid="task-chat-thread"][data-takeover-scroll-scrub="true"] {
+  position: relative;
+}
+
+[data-testid="task-chat-thread"][data-takeover-scroll-scrub="true"] > [data-testid="task-chat-composer-dock"] {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+[data-testid="task-chat-thread"][data-takeover-scroll-scrub="true"] > [data-testid="task-chat-composer-dock"] > * {
+  pointer-events: auto;
+}
+
+[data-testid="task-chat-thread"][data-takeover-scroll-scrub="true"] [data-testid="task-chat-scroller"] > .fructa-mobile-thread {
+  padding-bottom: calc(var(--task-takeover-resting-dock-height, var(--task-composer-dock-height, 0px)) + var(--tc-takeover-thread-gap, calc(var(--spacing) * 4)));
+}
+
+:where([data-ui-refresh]) [data-takeover-scroll-scrub="true"] [data-testid="task-chat-composer-takeover"] {
+  max-height: min(
+    var(--tc-mobile-interaction-card-max-h),
+    max(calc(var(--spacing) * 36), calc(var(--tc-takeover-room, 100dvh) - var(--spacing) * 22))
+  );
+}
+
+[data-testid="task-chat-thread"][data-takeover-scroll-scrub="true"] [data-testid="task-chat-scroller"] ~ button {
+  bottom: calc(var(--task-composer-dock-height, 0px) + var(--spacing) * 3);
+}
+
+.fructa-app-shell[data-mobile="true"]:not([data-keyboard-open="true"]) #main-content[data-mobile-nav="hidden"] [data-task-chat-shell] [data-testid="task-chat-thread"][data-takeover-scroll-scrub="true"] > [data-testid="task-chat-composer-dock"] {
+  margin-bottom: 0;
+  visibility: visible;
+  pointer-events: none;
+}
+
+.fructa-app-shell[data-mobile="true"]:not([data-keyboard-open="true"]) #main-content[data-mobile-nav="hidden"] [data-task-chat-shell] [data-testid="task-chat-thread"][data-takeover-scroll-scrub="true"] > [data-testid="task-chat-composer-dock"] > * {
+  pointer-events: auto;
+}
+
+#main-content:has([data-task-chat-shell]) {
+  scrollbar-gutter: auto;
+}
+
+[data-bubble-variant="hairline"] [data-testid="task-chat-agent-bubble"] {
+  border: 1px solid var(--border);
+}
+
+.dark [data-bubble-variant="hairline"] [data-testid="task-chat-agent-bubble"] {
+  border-color: oklch(1 0 0 / 8%);
+}
+
+[data-bubble-variant="former"] [data-testid="task-chat-agent-bubble"],
+[data-bubble-variant="darker"] [data-testid="task-chat-agent-bubble"],
+[data-bubble-variant="hairline"] [data-testid="task-chat-agent-bubble"] {
+  background: var(--bubble-agent);
+  border-radius: var(--radius-2xl);
+  padding-left: var(--bubble-agent-card-padding-inline);
+  padding-right: var(--bubble-agent-card-padding-inline);
+  max-width: var(--pct-85);
+}
+
+.fructa-markdown.task-chat-reasoning-markdown,
+.fructa-markdown.task-chat-reasoning-markdown :is(h1, h2, h3, h4, h5, h6, strong) {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.task-chat-collapsed-line-fade {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    black 0,
+    black calc(100% - 2rem),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    black 0,
+    black calc(100% - 2rem),
+    transparent 100%
+  );
+}
+
+.fructa-markdown.task-chat-reasoning-section-body {
+  color: inherit;
+}
+
+.task-chat-expanded-line-wrap,
+.task-chat-reasoning-headline,
+.fructa-markdown.task-chat-reasoning-markdown,
+.fructa-markdown.task-chat-reasoning-markdown :is(p, strong, em, a, code) {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.fructa-task-chat-composer,
+.fructa-task-chat-composer:focus-within,
+.fructa-task-chat-composer:has([contenteditable]:focus-visible),
+html:root[data-fructa-style] .fructa-task-chat-composer:has([contenteditable]:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+:where([data-ui-refresh]) .fructa-task-chat-composer[data-chat-pill="true"] {
+  background-color: transparent;
+}
+
+.fructa-task-chat-composer[data-chat-pill="true"] .fructa-mdxeditor--borderless [class*="_contentEditable_"] {
+  /* Center the first line inside a 36px control row regardless of line-height;
+     each additional line grows the viewport by exactly one line. */
+  padding-block: calc((2.25rem - 1.5em) / 2) !important;
+  padding-inline: calc(var(--spacing) * 1) !important;
+}
+
+.fructa-task-chat-composer[data-chat-pill="true"] [data-testid="task-chat-composer-row"]:has([contenteditable]:focus) {
+  border-color: color-mix(in oklab, var(--foreground) 14%, var(--border));
+}
+
+:where([data-ui-refresh]) .fructa-task-chat-composer[data-chat-pill="true"] [contenteditable="true"]:focus-visible,
+html:root[data-fructa-style] .fructa-task-chat-composer[data-chat-pill="true"] [contenteditable="true"]:focus-visible {
+  outline: none !important;
+}
+
+:where([data-ui-refresh]) .fructa-task-chat-composer [contenteditable="true"],
+html:root[data-fructa-style] [data-ui-refresh] .fructa-task-chat-composer [contenteditable="true"] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:where([data-ui-refresh]) .fructa-task-chat-composer [contenteditable="true"]:focus,
+html:root[data-fructa-style] [data-ui-refresh] .fructa-task-chat-composer [contenteditable="true"]:focus {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.fructa-task-chat-composer .fructa-mdxeditor .mdxeditor-root-contenteditable {
+  min-height: 0;
+}
+
+.fructa-task-chat-composer .fructa-mdxeditor [class*="_placeholder_"] {
+  display: block;
+  width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.task-chat-scroll-viewport {
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
+}
+
+.task-chat-loading-shell .animate-pulse {
+  animation: none;
+}
+
+.task-chat-history-pending {
+  position: relative;
+  height: var(--tc-thread-max-h);
+  overflow: hidden;
+}
+
+.task-chat-history-pending [data-testid="task-chat-history-content"] {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.task-chat-history-pending > [data-testid="task-chat-composer-dock"] {
+  position: absolute;
+  inset-inline: 0;
+}
+
+html[data-design-proposal] [data-conversation-typography] :is(
+  [data-conversation-meta], [data-conversation-message], [data-testid="task-chat-agent-identity"],
+  [data-testid="task-chat-turn-summary"], [data-testid="task-chat-activity-phase"],
+  [data-testid="task-chat-tool-card"], [data-testid="task-chat-protocol-activity-row"],
+  [data-testid="task-chat-live-run-pill"], [data-testid="task-chat-current-activity"],
+  [data-testid="task-chat-activity-unavailable"], [data-testid="task-chat-collapsible-marker"],
+  [data-testid="task-chat-system-notice"], [data-testid="task-chat-runner-activity-detail"],
+  [data-testid="task-chat-composer-actions"]
+) {
+  font-size: var(--conversation-meta-size);
+  line-height: var(--conversation-meta-leading);
+  color: var(--muted-foreground);
+}
+
+html[data-design-proposal] [data-conversation-typography] :is(
+  [data-testid="task-chat-agent-identity"], [data-testid="task-chat-human-identity"]
+) { font-weight: var(--font-weight-normal); }
+
+html[data-design-proposal] [data-conversation-typography] :where(
+  [data-conversation-text], [data-testid="task-chat-thinking"] .fructa-markdown,
+  [data-testid="task-chat-composer-input"],
+  [data-testid="task-chat-live-run-pill"] > span:first-child,
+  [data-testid="task-chat-turn-status-header"]
+) {
+  font-size: var(--conversation-body-size);
+  line-height: var(--conversation-body-leading);
+  color: var(--muted-foreground);
+}
+
+html[data-design-proposal] [data-conversation-typography] :is([data-testid="task-chat-agent-identity"], [data-testid="task-chat-agent-identity"] > span:last-child) {
+  font-size: var(--conversation-body-size);
+  line-height: var(--conversation-body-leading);
+  font-weight: var(--font-weight-semibold);
+  color: var(--foreground);
+}
+
+html[data-design-proposal] [data-conversation-typography] :is(
+  button[data-testid="task-chat-turn-summary"],
+  button[data-testid="task-chat-activity-phase-toggle"],
+  [data-activity-item-id] > button,
+  [data-testid="task-chat-tool-card"] > button,
+  [data-testid="task-chat-thinking"] > button,
+  [data-testid="task-chat-protocol-activity-row"] button[aria-expanded],
+  [data-testid="task-chat-system-notice"] button[aria-expanded],
+  [data-testid="task-chat-collapsible-marker"] button[aria-expanded]
+):is(:hover, :focus-visible):not(:disabled) {
+  color: var(--foreground);
+  background-color: color-mix(in srgb, var(--muted) 40%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+[data-handoff-state="settled"] [data-testid="task-chat-bubble-attached-turn"] {
+  animation: conversation-word-in var(--motion-conversation-handoff-fade) var(--motion-ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce){
+
+
+[data-handoff-state="settled"] [data-testid="task-chat-bubble-attached-turn"] { animation: none; }
+
+
+}
+
+.coordinator-workspace .task-chat-composer-dock {
+  flex-shrink: 0;
+  background: var(--background);
+  backdrop-filter: none;
+  pointer-events: auto;
+}
+
+@media (min-width: 768px){
+
+
+.coordinator-workspace [data-testid="task-chat-thread"] { position: relative; }
+
+
+}
+
+@media (min-width: 768px){
+
+
+.coordinator-workspace .task-chat-composer-dock { position: absolute; inset-inline: 0; bottom: 0; }
+
+
+}
+
+@media (min-width: 768px){
+
+
+.coordinator-workspace .task-chat-composer-dock:not(:has(> :not(
+    [data-testid="task-chat-composer-stack"],
+    [data-testid="task-chat-turn-status-island"],
+    [data-testid="runner-goal-widget"]
+  ))) {
+    background: linear-gradient(
+      to top,
+      var(--background) calc(var(--radius-task-composer) + var(--spacing) * 2),
+      transparent 0
+    );
+  }
+
+
+}
+
+@media (min-width: 768px){
+
+
+.coordinator-workspace [data-testid="task-chat-scroller"] > .fructa-mobile-thread {
+    padding-bottom: calc(var(--task-composer-dock-height, 0px) + var(--spacing) * 4);
+  }
+
+
+}
+
+@media (min-width: 768px){
+
+
+.coordinator-workspace [data-testid="task-chat-scroller"] ~ button {
+    bottom: calc(var(--task-composer-dock-height, 0px) + var(--spacing) * 3);
+  }
+
+
+}
+
+:where([data-ui-refresh]) [data-takeover-scroll-scrub="true"] > .task-chat-composer-dock {
+  background-color: transparent;
+  backdrop-filter: none;
+}
+
+:where([data-ui-refresh]) [data-takeover-scroll-scrub="true"] > .task-chat-composer-dock > :not(
+  [data-testid="task-chat-composer-stack"],
+  [data-testid="task-chat-turn-status-island"],
+  [data-testid="runner-goal-widget"]
+) {
+  background-color: var(--background);
+}
+
+.coordinator-workspace .task-chat-composer-dock > :last-child { border-radius: var(--coordinator-card-radius); }
+
+:where([data-ui-refresh]) .fructa-task-chat-composer {
+  background-color: var(--composer-surface);
+}
+
+:where([data-ui-refresh]) .fructa-task-chat-composer:not([data-chat-pill="true"]):not([data-new-issue-body] *):has([contenteditable]:focus-visible),
+:where([data-ui-refresh]) [data-new-issue-body][data-editor-tab-focus] .fructa-task-chat-composer:not([data-chat-pill="true"]) {
+  outline: var(--focus-ring-stroke-width) solid var(--ring);
+  outline-offset: calc(-1 * var(--focus-ring-stroke-width));
+}
+
+:where([data-ui-refresh]) [data-new-issue-body][data-editor-tab-focus] .fructa-task-chat-composer {
+  position: relative;
+  z-index: 1;
+}

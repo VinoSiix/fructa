@@ -1,0 +1,103 @@
+// @vitest-environment jsdom
+
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { queryKeys } from "@/lib/queryKeys";
+import { flushSync } from "react-dom";
+import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MobileBottomNav } from "./MobileBottomNav";
+
+const flags = vi.hoisted(() => ({ agentChat: false, coordinator: true }));
+
+vi.mock("../context/CompanyContext", () => ({
+  useCompany: () => ({ selectedCompanyId: "company-1", selectedCompany: { issuePrefix: "PAP" } }),
+}));
+
+vi.mock("../context/DialogContext", () => ({
+  useDialogActions: () => ({ openNewIssue: vi.fn() }),
+}));
+
+vi.mock("@/hooks/useAgentChatEnabled", () => ({
+  useAgentChatEnabled: () => ({ enabled: flags.agentChat }),
+}));
+
+vi.mock("@/hooks/useCoordinatorWorkspaceEnabled", () => ({
+  useCoordinatorWorkspaceEnabled: () => ({ enabled: flags.coordinator }),
+}));
+
+vi.mock("@/hooks/useCombinedInboxTasksEnabled", () => ({
+  useCombinedInboxTasksEnabled: () => ({ enabled: false }),
+}));
+
+vi.mock("@/hooks/useCompanyHomePath", () => ({
+  useCompanyHomePath: () => ({ path: "/dashboard" }),
+}));
+
+vi.mock("@/hooks/useResponsibilitiesEnabled", () => ({
+  useResponsibilitiesEnabled: () => ({ enabled: false }),
+}));
+
+vi.mock("../hooks/useInboxBadge", () => ({
+  useInboxBadge: () => ({ inbox: 96 }),
+}));
+
+vi.mock("@/hooks/useCoordinatorAttentionCount", () => ({
+  useCoordinatorAttentionCount: () => 96,
+}));
+
+describe("MobileBottomNav", () => {
+  let container: HTMLDivElement;
+  let root: Root | null = null;
+  let client: QueryClient;
+
+  beforeEach(() => {
+    client = new QueryClient();
+    flags.agentChat = false;
+    flags.coordinator = true;
+    container = document.createElement("div");
+    document.body.appendChild(container);
+  });
+
+  afterEach(() => {
+    flushSync(() => root?.unmount());
+    root = null;
+    client.clear();
+    container.remove();
+  });
+
+  function renderNav() {
+    root = createRoot(container);
+    flushSync(() => {
+      root!.render(
+        <QueryClientProvider client={client}>
+          <MemoryRouter initialEntries={["/PAP/issues"]}>
+            <MobileBottomNav visible />
+          </MemoryRouter>
+        </QueryClientProvider>,
+      );
+    });
+  }
+
+  it("leaves fetching to the existing navigation when the chat list is missing or stale", async () => {
+    const fetch = vi.spyOn(globalThis, "fetch");
+    try {
+      client.setQueryData(queryKeys.auth.session, { user: { id: "viewer" } });
+      renderNav();
+      await client.invalidateQueries({ queryKey: queryKeys.agentChats.list("company-1", "viewer") });
+      expect(fetch).not.toHaveBeenCalled();
+    } finally {
+      fetch.mockRestore();
+    }
+  });
+
+  it("anchors the unread badge to the top-right edge so two-digit counts expand outward without covering the icon center", () => {
+    renderNav();
+
+    const badge = container.querySelector('[data-slot="mobile-nav-badge"]');
+    expect(badge).not.toBeNull();
+    expect(badge?.textContent).toBe("96");
+    expect(badge?.className).toContain("left-full");
+    expect(badge?.className).not.toContain("-right-2");
+  });
+});

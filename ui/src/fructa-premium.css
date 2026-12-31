@@ -1,0 +1,402 @@
+/* Fructa premium polish layer — imported after the core stylesheet.
+   Restrained motion, consistent focus, and soft depth across the app. */
+
+:root {
+  --fructa-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fructa-ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fructa-card-shadow-rest: 0 1px 0 rgba(255, 255, 255, 0.025), 0 16px 36px -28px rgba(0, 0, 0, 0.9);
+  --fructa-card-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 52px -30px rgba(0, 0, 0, 0.95);
+}
+
+:root:not(.dark) {
+  --fructa-card-shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --fructa-card-shadow-hover: 0 6px 20px -10px rgba(0, 0, 0, 0.14);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Shell canvas & page entrance ------------------------------------- */
+
+.fructa-app-shell {
+  background:
+    radial-gradient(900px 420px at 82% -12%, color-mix(in oklab, var(--foreground) 6%, transparent), transparent 62%),
+    radial-gradient(720px 420px at 12% 112%, color-mix(in oklab, var(--foreground) 3%, transparent), transparent 66%),
+    var(--fructa-canvas, var(--background));
+}
+
+@keyframes fructa-premium-page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#main-content > :not([data-task-chat-shell]):not([data-classic-task-shell]) {
+  animation: fructa-premium-page-in 300ms var(--fructa-ease-out) both;
+}
+
+/* ---- Global controls --------------------------------------------------- */
+
+:where(button, [role="button"], a[href], summary) {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: var(--fructa-ease-standard);
+}
+
+:where(button:not(:disabled), [role="button"]:not([aria-disabled="true"])):active {
+  transform: scale(0.985);
+}
+
+/* Elements that opt into `outline-none` keep their own focus treatment (e.g.
+   the chat composer shell's focus-within hairline), so skip the global ring. */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible:not(.outline-none) {
+  outline: 2px solid color-mix(in oklab, var(--fructa-accent, var(--foreground)) 76%, transparent);
+  outline-offset: 2px;
+}
+
+:where(input, textarea, select, [contenteditable]) {
+  transition: border-color 180ms var(--fructa-ease-standard), box-shadow 180ms var(--fructa-ease-standard), background-color 180ms var(--fructa-ease-standard);
+}
+
+/* ---- Surfaces ---------------------------------------------------------- */
+
+main [data-slot="card"],
+main .bg-card {
+  box-shadow: var(--fructa-card-shadow-rest);
+  transition: border-color 220ms var(--fructa-ease-standard), box-shadow 260ms var(--fructa-ease-out), transform 240ms var(--fructa-ease-out), background-color 220ms var(--fructa-ease-standard);
+}
+
+.fructa-dashboard [data-slot="card"] {
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--foreground) 2.5%, var(--card, var(--background))), var(--card, var(--background)));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  main a:hover > [data-slot="card"],
+  main a[data-slot="card"]:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--fructa-accent, var(--foreground)) 26%, var(--fructa-line, var(--border)));
+    box-shadow: var(--fructa-card-shadow-hover);
+  }
+
+  .fructa-dashboard [data-slot="card"]:hover {
+    border-color: color-mix(in oklab, var(--fructa-accent, var(--foreground)) 16%, var(--fructa-line, var(--border)));
+  }
+
+  .fructa-app-shell .sidebar-shell aside nav a:hover,
+  .fructa-app-shell .sidebar-shell aside nav button:hover {
+    transform: translateX(2px);
+  }
+}
+
+/* ---- Structure org ladder ----------------------------------------------- */
+
+/* The main agent sits centered on top; their direct reports fan into side-by-
+   side branch columns, each running down its own reporting ladder. */
+.crew-ladder {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.25rem 0;
+}
+.crew-ladder-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.crew-ladder-tree > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.crew-ladder-branches {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.9375rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+}
+.crew-ladder-branches::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 105px;
+  right: 105px;
+  border-top: 1px solid var(--border);
+}
+.crew-ladder-branches::before {
+  content: "";
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  width: 0;
+  height: 0.75rem;
+  border-left: 1px solid var(--border);
+}
+.crew-ladder-branch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-width: 210px;
+  max-width: 260px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.crew-ladder-branch::before {
+  content: "";
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  width: 0;
+  height: 0.75rem;
+  border-left: 1px solid var(--border);
+}
+.crew-ladder ul ul {
+  list-style: none;
+  position: relative;
+}
+/* Vertical connector in the gap between a parent card and its reports. */
+.crew-ladder-branch li > ul::before {
+  content: "";
+  position: absolute;
+  top: -0.5rem;
+  left: 50%;
+  width: 0;
+  height: 0.5rem;
+  border-left: 1px solid var(--border);
+}
+.crew-ladder-branch ul > li {
+  position: relative;
+}
+
+/* ---- Dashboard polish -------------------------------------------------- */
+
+.fructa-dashboard {
+  width: 100%;
+}
+
+.fructa-dashboard .fructa-metrics-grid,
+.fructa-dashboard .fructa-chart-grid {
+  gap: 0.75rem;
+}
+
+.fructa-dashboard .fructa-section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.7rem;
+  color: color-mix(in oklab, var(--muted-foreground) 88%, var(--foreground));
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.fructa-dashboard .fructa-section-label::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--fructa-accent, var(--foreground)) 55%, transparent);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--fructa-accent, var(--foreground)) 35%, transparent);
+}
+
+.fructa-empty-crew {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  background:
+    radial-gradient(520px 180px at 8% 45%, color-mix(in oklab, #f59e0b 9%, transparent), transparent 72%),
+    linear-gradient(118deg, color-mix(in oklab, var(--foreground) 5.5%, var(--card, var(--background))), var(--card, var(--background)) 68%);
+  box-shadow: 0 24px 60px -38px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 220ms var(--fructa-ease-standard), box-shadow 260ms var(--fructa-ease-out);
+}
+
+.fructa-empty-crew:hover {
+  border-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+  box-shadow: 0 26px 64px -36px rgba(0, 0, 0, 0.98), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.fructa-empty-crew__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+  box-shadow: 0 8px 22px -14px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.fructa-empty-crew__avatar img {
+  width: 1.9rem;
+  height: 1.9rem;
+  object-fit: contain;
+}
+
+.fructa-empty-crew__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+}
+
+.fructa-empty-crew__subtitle {
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+}
+
+.fructa-empty-crew__action {
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 0.52rem 1.05rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.85);
+  transition: background-color 160ms var(--fructa-ease-standard), transform 180ms var(--fructa-ease-out), box-shadow 200ms var(--fructa-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fructa-empty-crew__action:hover {
+    transform: translateY(-1px);
+    background: color-mix(in oklab, var(--foreground) 90%, #fff);
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.9);
+  }
+}
+
+.fructa-empty-crew__action:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.fructa-empty-panel {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 14px;
+  border: 1px dashed color-mix(in oklab, var(--foreground) 12%, transparent);
+  background: color-mix(in oklab, var(--foreground) 2%, transparent);
+  padding: 0.9rem 1rem;
+  color: var(--muted-foreground);
+}
+
+.fructa-empty-panel svg {
+  flex: none;
+  opacity: 0.6;
+}
+
+/* ---- Sidebar rail ------------------------------------------------------ */
+
+.fructa-app-shell aside {
+  backdrop-filter: blur(16px) saturate(1.1);
+  transition: background-color 240ms var(--fructa-ease-standard), border-color 240ms var(--fructa-ease-standard);
+}
+
+.fructa-app-shell .sidebar-shell aside nav a,
+.fructa-app-shell .sidebar-shell aside nav button {
+  transition: background-color 180ms var(--fructa-ease-standard), color 180ms var(--fructa-ease-standard), box-shadow 220ms var(--fructa-ease-out), transform 220ms var(--fructa-ease-out);
+}
+
+.fructa-app-shell .sidebar-shell aside nav a[aria-current="page"] {
+  border-radius: 6px !important;
+  box-shadow: inset 2px 0 0 var(--fructa-accent, var(--foreground)), 0 6px 18px -12px color-mix(in oklab, var(--fructa-accent, var(--foreground)) 40%, transparent);
+}
+
+/* ---- Header chrome ----------------------------------------------------- */
+
+.app-breadcrumb {
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+
+.app-breadcrumb h1,
+.app-breadcrumb [aria-current="page"] {
+  letter-spacing: 0.02em;
+}
+
+/* ---- Rows / lists ------------------------------------------------------ */
+
+.dashboard-list-row,
+.dashboard-recent-lists a,
+main table tbody tr {
+  transition: background-color 160ms var(--fructa-ease-standard);
+}
+
+/* ---- Overlays ---------------------------------------------------------- */
+
+@keyframes fructa-premium-dialog-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+[role="dialog"] {
+  animation: fructa-premium-dialog-in 220ms var(--fructa-ease-out) both;
+}
+
+[role="menu"],
+[role="listbox"] {
+  animation: fructa-premium-dialog-in 160ms var(--fructa-ease-out) both;
+}
+
+/* ---- Scrollbars -------------------------------------------------------- */
+
+.dark *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark *::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--foreground) 18%, transparent);
+  border-radius: 999px;
+}
+
+.dark *::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+
+/* ---- Reduced motion ---------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  #main-content > :not([data-task-chat-shell]):not([data-classic-task-shell]),
+  [role="dialog"],
+  [role="menu"],
+  [role="listbox"] {
+    animation: none;
+  }
+
+  :where(button, [role="button"], a[href], summary),
+  main [data-slot="card"],
+  main .bg-card,
+  .fructa-app-shell .sidebar-shell aside nav a,
+  .fructa-app-shell .sidebar-shell aside nav button,
+  .fructa-empty-crew,
+  .fructa-empty-crew__action {
+    transition-duration: 1ms !important;
+  }
+
+  :where(button:not(:disabled), [role="button"]:not([aria-disabled="true"])):active,
+  main a:hover > [data-slot="card"],
+  main a[data-slot="card"]:hover,
+  .fructa-app-shell .sidebar-shell aside nav a:hover,
+  .fructa-app-shell .sidebar-shell aside nav button:hover,
+  .fructa-empty-crew__action:hover,
+  .fructa-empty-crew__action:active {
+    transform: none !important;
+  }
+}

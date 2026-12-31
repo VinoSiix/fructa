@@ -1,0 +1,498 @@
+{
+  "schema": "fructa.prp.contract_manifest.v1",
+  "protocolVersion": 3,
+  "fixtureVersion": 1,
+  "generatedFrom": [
+    "protocol/schemas",
+    "protocol/fixtures"
+  ],
+  "schemas": [
+    {
+      "path": "schemas/auth-credentials.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/auth-credentials.schema.json",
+      "sha256": "1a471aa1fb15e5be01a4c6ee8c294c29c912b9b45c49a6b6103f8f5f0893e77d"
+    },
+    {
+      "path": "schemas/capabilities-v2.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v2/capabilities.schema.json",
+      "sha256": "5d56e1ee31ed1ace62f7e6f2a1408fec926b8b9fa14e62f3e453535872c0b8a8"
+    },
+    {
+      "path": "schemas/capabilities-v3.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v3/capabilities.schema.json",
+      "sha256": "94eb216e7fa4ffdb6c55c009e04e146d786820e948998681bd86e507a4ca68e0"
+    },
+    {
+      "path": "schemas/capabilities.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/capabilities.schema.json",
+      "sha256": "3ee0c8ef371737e19d2af22c461c35f3411dcfe128be6399430f06896c995269"
+    },
+    {
+      "path": "schemas/command-v2.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v2/command.schema.json",
+      "sha256": "cd6228018bb62b5a1e3c5b2c99cf5e020c84ad6197ad9926f120948f07b43d1a"
+    },
+    {
+      "path": "schemas/command-v3.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v3/command.schema.json",
+      "sha256": "2e1c9f725a5bef11a618fd584247e71b3f18dd94321a75aa159959cf08449ddb"
+    },
+    {
+      "path": "schemas/command.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/command.schema.json",
+      "sha256": "ae3524fd88fb8bac318898e38aeac9e6c275ad937b0f7aedbb6f70b562672a13"
+    },
+    {
+      "path": "schemas/conformance-fixture.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/conformance-fixture.schema.json",
+      "sha256": "857da3b93df86c261cd18e118b02689b5612d031d89db4b7848f3af6cd742e2e"
+    },
+    {
+      "path": "schemas/conformance-output.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/conformance-output.schema.json",
+      "sha256": "42076e0b964dcd006df2ba5fd896143a2d6b321a403f07469bf57a0941462a2f"
+    },
+    {
+      "path": "schemas/event-v2.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v2/event.schema.json",
+      "sha256": "a1a8f025eaca95728e12717fa295057cf674446a923e2b97afe3e04fc9f62203"
+    },
+    {
+      "path": "schemas/event-v3.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v3/event.schema.json",
+      "sha256": "0fa93b43c694f9e428487f6bcc40fa749fbec5a63d9ec7aa86736e693342bcf2"
+    },
+    {
+      "path": "schemas/event.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/event.schema.json",
+      "sha256": "fe21a64e668f63a50cb4151d09a6814855ca9e044a74c0f17d93cf25b294a20d"
+    },
+    {
+      "path": "schemas/fixture.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/fixture.schema.json",
+      "sha256": "d137c23b9ca8b428821d4d88bf0d80115fa3c14a8eaeea5f47e4e786ec250dd2"
+    },
+    {
+      "path": "schemas/identity.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/identity.schema.json",
+      "sha256": "94fe6fc5b222a8233c7e63225f0e6ac7d65b48978759ae4602f252b8a3525aa1"
+    },
+    {
+      "path": "schemas/native-execution.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/native-execution.schema.json",
+      "sha256": "3b20a21965722d19ac2ee110eb1f7e11d4ffdb7431ee90c4abb40dafddfbbf18"
+    },
+    {
+      "path": "schemas/provider-descriptor.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/provider-descriptor.schema.json",
+      "sha256": "34658695e80ad275188431574be0d623544a8ef051fd2fd9f50328243d6aeafb"
+    },
+    {
+      "path": "schemas/provider-event.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/provider-event.schema.json",
+      "sha256": "158c247ca191fee6114d9ddbad88c227adb43f278a1cbdd9a90a66b537df6aa5"
+    },
+    {
+      "path": "schemas/provider-failure.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/provider-failure.schema.json",
+      "sha256": "defba270fa71b9ebfa61d4b0c75ebf7cde1029a290fd37cfb9cd5a735b11b256"
+    },
+    {
+      "path": "schemas/provider-turn.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v3/provider-turn.schema.json",
+      "sha256": "395a976af5ab2064186fa48962b79573fb5be1bbb2378206a2ce82204483eb7b"
+    },
+    {
+      "path": "schemas/question-adapter-fixture.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/question-adapter-fixture.schema.json",
+      "sha256": "3cfeabac854ca9b3754026d4197c69c1d1855cbd8006f83f36365720830692c1"
+    },
+    {
+      "path": "schemas/question-response.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/question-response.schema.json",
+      "sha256": "f6a99bf57ad628bb1338f5568a83c3ac0368dd0683cee90e106c86aad6300c82"
+    },
+    {
+      "path": "schemas/question-set.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/question-set.schema.json",
+      "sha256": "ffd05902ab22bcbd4a95051605612aa260b9b95d80df21491eb4d0e6e80a6803"
+    },
+    {
+      "path": "schemas/request.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/request.schema.json",
+      "sha256": "7c6dc8134bda3bbf5e505893403a613842974b2be7a98849c207ec0f67e45727"
+    },
+    {
+      "path": "schemas/result.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/result.schema.json",
+      "sha256": "e0516b49a6fd5dd08ae084cfad5bacda1305cf85e60549382e87a8ef0d4e631b"
+    },
+    {
+      "path": "schemas/semantic-tool.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/semantic-tool.schema.json",
+      "sha256": "7eede672c8191260e9e7b783594112e348a26c2f48d8fb421cd82ac3f19b9d3e"
+    },
+    {
+      "path": "schemas/session-goal.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v2/session-goal.schema.json",
+      "sha256": "924f7e8c036eb0dc4464d1a785471a03901f3a2e472e94e93b46ec62539f07e3"
+    },
+    {
+      "path": "schemas/stop-reason.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/stop-reason.schema.json",
+      "sha256": "479b5bf6099b88dc562204a57801425af2488c84669b07b33695ac7a0163bb44"
+    },
+    {
+      "path": "schemas/terminal.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/terminal.schema.json",
+      "sha256": "fabf06ea63f34cdd009a2924d6957fc34e96018b24a1d359da4e31c7f95e10a7"
+    },
+    {
+      "path": "schemas/usage.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/usage.schema.json",
+      "sha256": "3e21f4cca52fc1af6bf7f44e7a57bf753e9bf309b5d725502877281c3efe4718"
+    },
+    {
+      "path": "schemas/workspace-diff.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/workspace-diff.schema.json",
+      "sha256": "e6cea6ed64015c357fab1b0892509430d528841714c10f39c0833960554edb5b"
+    },
+    {
+      "path": "schemas/workspace-file-reference.schema.json",
+      "id": "https://fructa.dev/schemas/prp/v1/workspace-file-reference.schema.json",
+      "sha256": "c20e22518a3b46008d7a2dca3df1e5b0d212bf88fc1690076c088725199b1c7f"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "fixtures/codex-driver/driver-conformance.json",
+      "sha256": "55e72fb4e568b307d1612e7a06d5609a5a52cc58dde483161971c39cd82dec14",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/conformance-expected-output.json",
+      "sha256": "e36e7d36caec3a393150d520afba91ff392c059e84f6695e9246a10b3582c7a3",
+      "expectation": "accept",
+      "compatibilityCase": "cross-language-output"
+    },
+    {
+      "path": "fixtures/conformance-minimal-run.json",
+      "sha256": "87e623b8c62c94ed18849b736bc9fbbb4dd4b997f7aecaea84ea0ddde750ecad",
+      "expectation": "accept",
+      "compatibilityCase": "cross-language-input"
+    },
+    {
+      "path": "fixtures/evals/harness-driver-conformance.json",
+      "sha256": "d6e068002532cf45e268ec946d50138cf4475c096d35b939eb6f952d39fef0b8",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/evals/native-execution-seeded.json",
+      "sha256": "e4d81bcd3b744f81d85bb99e7b10132b20b3c6884ee207688385fae42688655e",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/local-runner/scripts/duplicate-terminal.json",
+      "sha256": "ed1140b49cbcb3db69f2a7dff2fd89c5d5bafa84a2d7d9d3d54d8d2eef50afbb",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/local-runner/scripts/error.json",
+      "sha256": "44ac758eaceaa3c6f913d5ce1fe154be78f3070dd1dceb9cf8dfc4171bce6d4f",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/local-runner/scripts/happy-path.json",
+      "sha256": "cf2bb8486f9bbdaa9fbfe7b374be22a26cdacf489ff0c28a245902bdc27c7fa1",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/local-runner/scripts/interrupted.json",
+      "sha256": "fc953a59b3c5df5674cfdfc576bf0410f9f72f687c820d9172bde44bc2e36f8c",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/local-runner/scripts/linger.json",
+      "sha256": "dd0fecaef4ce7fcf4ed0ff3426aa02ee1ad460e5098d914fd656760462227d5e",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/local-runner/scripts/oversized-line.json",
+      "sha256": "dada4c02745a3d1ada58806f42dd6429379b142ed2290c2c72a2e091157a0db6",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/local-runner/scripts/permission-input.json",
+      "sha256": "4bcb118b3c3bc89890530447313ba78213b4e66d1c2690d7297697857793af5d",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/provider-boundary/acpx-background-tasks.json",
+      "sha256": "819f4b383e59a2f0c39986442748d0bbf5d7f6ae93094e4369e7303ecba9d944",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/provider-boundary/local-integrity.json",
+      "sha256": "b8ce65a12a9c4ce38f7e76cc64b2b261597c5740472785ee780383eb06e84467",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/questions/acpx.json",
+      "sha256": "78f1b7dbf2eb593e4202b91244096e5ae45d75e178999d618d8bf6d6ed5fe5cf",
+      "expectation": "accept",
+      "compatibilityCase": "acpx-structured-input"
+    },
+    {
+      "path": "fixtures/questions/codex.json",
+      "sha256": "f99d4d2c546a29a8c217706f64a0585e2f79d18d1dc3f1051438e4f92ee3e6af",
+      "expectation": "accept",
+      "compatibilityCase": "codex-structured-input"
+    },
+    {
+      "path": "fixtures/questions/opencode.json",
+      "sha256": "758d54eafcadbce116e98ab5edeece4bb054563ca7392d9a47db1d0a43b94f63",
+      "expectation": "accept",
+      "compatibilityCase": "opencode-structured-input"
+    },
+    {
+      "path": "fixtures/replay/budget-cost-stop-reason.json",
+      "sha256": "7892c58c6a6e4c54490db5e3af4803293b01b6b1aefcf834a6849fb4956df414",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/replay/duplicate-event.json",
+      "sha256": "d0ebb66d30e11566af4f1b645acfaf50496f16a4d4882c43b7c239317b4f857c",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/replay/failed-run.json",
+      "sha256": "b62378b1ce35c94eeab014287a528ad2e83bbbd36ce295f9aa2ce28356bd7348",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/replay/golden/budget-cost-stop-reason.snapshot.json",
+      "sha256": "2d7c2c2ccbda3e8980cff4e2847c1cb2cc25a2d109081c449564687eaecc884d",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/budget-cost-stop-reason.summary.json",
+      "sha256": "4c5c1a2a68e38655746b81940b45b77fa74142a1d0cb80c9c8045ca4643b0d94",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/duplicate-event.snapshot.json",
+      "sha256": "c61b8555c596d454b5742790f1380372ab609f2018212126f9a3107a103798fe",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/duplicate-event.summary.json",
+      "sha256": "dcbb2dae5810649cc59c6c0fe136e1033131d9510ebcbcc5f3435bfa998b95c9",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/failed-run.snapshot.json",
+      "sha256": "bbf39df6f71db580ed1ea9163a1c56cf28cc5b7f778cec056c780c4741faeec0",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/failed-run.summary.json",
+      "sha256": "d7ac19d40b5d1d6106e2232cd2436ba1c4232bc6daa8a71957f12300ba851f65",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/happy-path.snapshot.json",
+      "sha256": "6d429604adfb273011ed8d7e7dbf624ee4f801c5fa2b22077cb9c11e8fa8556b",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/happy-path.summary.json",
+      "sha256": "00d2a033518c7b3f51ecb10aa64f7456922f6b3f930d853b3db35e72eaf55325",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/interrupted-run.snapshot.json",
+      "sha256": "eadced217556e236140925ee892182730aae7972211f50b78a1090865125eb27",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/interrupted-run.summary.json",
+      "sha256": "753f226607b2d97301736d7f54b281ab7157397f3f32015c644787d370526332",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/semantic-tool-artifact-happy-path.snapshot.json",
+      "sha256": "f56040f41d331813687909d2fc652910beefee62e9585688c3fa522d74ad0ce3",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/semantic-tool-artifact-happy-path.summary.json",
+      "sha256": "8b3e72e071f7458e67180fdd9933bb89cb6458f2507f2706000c1f172d1e529f",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/semantic-tool-conflict-duplicate-retry.snapshot.json",
+      "sha256": "54cc28fc227ee00eff9cd4ce0b8cbdf56123f12e1d324fd992d5022c6816a936",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/semantic-tool-conflict-duplicate-retry.summary.json",
+      "sha256": "f0b277d37c422b90d2012ad61ea5fbe214ebf1607f1a6c2419c518c4f9a52b7e",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/semantic-tool-denial-redaction.snapshot.json",
+      "sha256": "b9a86c73bf592df9c024e5fc997257e1e1b4921a149fda8884a88230d97eab61",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/semantic-tool-denial-redaction.summary.json",
+      "sha256": "b0379c2ea8d30e9c2866d3737d9fdc73711de24a955364bd78b75769d925764f",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/semantic-tool-governance-wake-monitor.snapshot.json",
+      "sha256": "b6575dc6258e71c14fc83dd36f10ee60f1214798fceff9e2c119d4763a116d7b",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/semantic-tool-governance-wake-monitor.summary.json",
+      "sha256": "a20a038c04e3f023f7eb478b67144fca48dd288cf484e74d66810d92debc62e5",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/semantic-tool-unknown-optional-envelope.snapshot.json",
+      "sha256": "fa0c851affea3654ef56d6bfa76b719ca2620c1c900bfa9e8a344cd9a6820ac2",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/semantic-tool-unknown-optional-envelope.summary.json",
+      "sha256": "51fb686791aa158f9a23a0c2b90ca24d43bcc953add9e3277ab3f01b958fc26a",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/source-gap.snapshot.json",
+      "sha256": "9d29b31998ac44679ad62cd422d943d7d1f1eabd64c797d20e3513b4c75523d9",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/source-gap.summary.json",
+      "sha256": "861d0ee3fafe13bf8bf0fb71b7c1ef9a62cb26efba4dc8db889f36d27a14a813",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/unknown-optional-fields.snapshot.json",
+      "sha256": "11cff2d23917affec9e94648036d83c1a872dacf1ae5103f9a5133adbe992793",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/golden/unknown-optional-fields.summary.json",
+      "sha256": "7d983bcad0439b7884e70d07f8070b53ed594fba2da3e8ac6998570e238e84dc",
+      "expectation": "accept",
+      "compatibilityCase": "deterministic-replay-oracle"
+    },
+    {
+      "path": "fixtures/replay/happy-path.json",
+      "sha256": "31fc4eaa50f4011e1ac91300c8f7be590540719380604a4e96d106cf6904c1ac",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/replay/interrupted-run.json",
+      "sha256": "bfd7cc0737636fb5aa2a3aa7ad9fa446e8d02436268dd08fa722fbe520bb6530",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/replay/semantic-tool-artifact-happy-path.json",
+      "sha256": "a47f8ff55a71a07f3a1f30cec7552df0d5c9d6a2267b5f59e82d4a85036aa163",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/replay/semantic-tool-conflict-duplicate-retry.json",
+      "sha256": "aa475f8d0fe6fd90fb5d90499f6d06dc516f664d823dd3b27ff6d57906feac6f",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/replay/semantic-tool-denial-redaction.json",
+      "sha256": "6451fc2ad88909c491ef88faa739de31a5b6b96558cc279f98d7d10fe4c781ad",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/replay/semantic-tool-governance-wake-monitor.json",
+      "sha256": "65570b69c9fc24d475f285314aed209b6e1887d56bccc183485191825baf91a8",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/replay/semantic-tool-unknown-optional-envelope.json",
+      "sha256": "b7fb1ddbd9e8d19c629ffd01de072bd942641174ab9b8b300ed1be5fb328c049",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/replay/semantic-tool-unsupported-required-version.json",
+      "sha256": "c132a2974d798fde68567601d9a4732b46fc2394f0814ee75730dc4069bbc623",
+      "expectation": "reject",
+      "compatibilityCase": "unknown-required-version"
+    },
+    {
+      "path": "fixtures/replay/source-gap.json",
+      "sha256": "de9b9c0cbed116af213f875144f1f245ecb7e807e17f454040e125abc78114de",
+      "expectation": "accept",
+      "compatibilityCase": "canonical"
+    },
+    {
+      "path": "fixtures/replay/unknown-optional-fields.json",
+      "sha256": "360cbe10edc58732096018590b133d8fdbe0a54a954a1f2fad688c366c1e72fc",
+      "expectation": "accept",
+      "compatibilityCase": "additive-optional-fields"
+    },
+    {
+      "path": "fixtures/replay/unsupported-required-version.json",
+      "sha256": "6a894f7e4d56c6c996bb8d56e02484aede9e08f06151cf3c18733f1213e974f7",
+      "expectation": "reject",
+      "compatibilityCase": "unknown-required-version"
+    }
+  ]
+}

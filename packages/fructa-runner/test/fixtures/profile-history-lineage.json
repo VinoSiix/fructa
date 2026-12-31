@@ -1,0 +1,217 @@
+{
+  "schema": "fructa.acpx-profile-history-lineage.v1",
+  "historicalDecodeOnly": true,
+  "executionRequiresExactCurrentProfile": true,
+  "records": [
+    {
+      "path": "packages/fructa-runner/test-fixtures/pi-acp/profile-v35-identity.json",
+      "originRevision": "a8e07500db68f187b19de83823eb7fabf1196021",
+      "originPath": "packages/fructa-runner/test-fixtures/pi-acp/profile-v35-identity.json",
+      "sha256": "ea4e2c1d571657fc682ad2a75d60a1f638cf6f37d23ac203645f2e4d1115c04d",
+      "agent": "pi",
+      "version": 35,
+      "commandDigest": "sha256:9473de6ef4baf2bd82fe8b6757239bdc160960b0a78ae6f47fa9e0996544226c",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test-fixtures/pi-acp/profile-v35-kimi-historical-identity.json",
+      "originRevision": "d07cfde85793ce3e5205b8cc98334a60598f305d",
+      "originPath": "packages/fructa-runner/test-fixtures/pi-acp/profile-v35-identity.json",
+      "sha256": "24d6553313c71986a85e1dc061d793aa15a10b7ebf08175362a6198ebf696f22",
+      "agent": "pi",
+      "version": 35,
+      "commandDigest": "sha256:00ce5ecc7f0e904811b70584b936c673182c1029b500e8d4823f44ae3cd755e2",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/copilot-profile-v82-identity.json",
+      "originRevision": "a8e07500db68f187b19de83823eb7fabf1196021",
+      "originPath": "packages/fructa-runner/test/fixtures/copilot-profile-v82-identity.json",
+      "sha256": "43731445b74387607b908440f880aaafdb04d104a45a6370d53973240f084fd3",
+      "agent": "copilot",
+      "version": 82,
+      "commandDigest": "sha256:278120600a14d0baa335d98a1295c913de76534e7f4d938cffd6ff2a4015cea0",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/copilot-profile-v82-kimi-historical-identity.json",
+      "originRevision": "d07cfde85793ce3e5205b8cc98334a60598f305d",
+      "originPath": "packages/fructa-runner/test/fixtures/copilot-profile-v82-identity.json",
+      "sha256": "fda3ec5186a352639b1692f04750b9fc4c95beb9914a8fb9351bc45fef1b7839",
+      "agent": "copilot",
+      "version": 82,
+      "commandDigest": "sha256:44f7c950f6b62461ddd88819f31d27f6da3da5d2a47ab9b9e920dd1fdfdca53d",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/copilot-profile-v83-identity.json",
+      "originRevision": "a8e07500db68f187b19de83823eb7fabf1196021",
+      "originPath": "packages/fructa-runner/test/fixtures/copilot-profile-v83-identity.json",
+      "sha256": "e09b37c7addc2a05d13993ef28c44cf9ef0e6d57919fcdbc435a8489bfc2a34c",
+      "agent": "copilot",
+      "version": 83,
+      "commandDigest": "sha256:bf7b3e39a0333209ab60e4dfee6652d2277ae149d34aac699dd8bfd3dbc56708",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/copilot-profile-v83-kimi-historical-identity.json",
+      "originRevision": "d07cfde85793ce3e5205b8cc98334a60598f305d",
+      "originPath": "packages/fructa-runner/test/fixtures/copilot-profile-v83-identity.json",
+      "sha256": "249925007a8399f87f5209072f2cb46370ba83a85c27527c209623785cfaa9b6",
+      "agent": "copilot",
+      "version": 83,
+      "commandDigest": "sha256:e5b58cb81daef281a9bf7252dd1d14ee30ad277c2c392d14326b4cf90e9c0954",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/grok-profile-v13-identity.json",
+      "originRevision": "a8e07500db68f187b19de83823eb7fabf1196021",
+      "originPath": "packages/fructa-runner/test/fixtures/grok-profile-v13-identity.json",
+      "sha256": "7497fadc20e799a20aadc8bc836f3bc42abc604382f0d46214193ef1d6781677",
+      "agent": "grok",
+      "version": 13,
+      "commandDigest": "sha256:e311f8111dd12f0c49bf12a80345cfe5f31a1222e0189209adeabf2f9bd0e1b0",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/grok-profile-v13-kimi-historical-identity.json",
+      "originRevision": "d07cfde85793ce3e5205b8cc98334a60598f305d",
+      "originPath": "packages/fructa-runner/test/fixtures/grok-profile-v13-identity.json",
+      "sha256": "39632422827486d33f26d5c29556a1be16ebbad6cb278d259beaf868c5cc66bf",
+      "agent": "grok",
+      "version": 13,
+      "commandDigest": "sha256:c4beba5aff2708dbab58b00da718e112dc29b91159a4f9cf449104a5ef141a40",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/grok-profile-v14-identity.json",
+      "originRevision": "a8e07500db68f187b19de83823eb7fabf1196021",
+      "originPath": "packages/fructa-runner/test/fixtures/grok-profile-v14-identity.json",
+      "sha256": "5914d953be08f95e8b6879cf10f5a664a58bb6c3a2867576cadb060275a2aa53",
+      "agent": "grok",
+      "version": 14,
+      "commandDigest": "sha256:ca59edc7f416cc1e86ac7d7d1e288d3d91065b7ab59e79bcb62bae5f0cc5cf49",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/grok-profile-v14-kimi-historical-identity.json",
+      "originRevision": "d07cfde85793ce3e5205b8cc98334a60598f305d",
+      "originPath": "packages/fructa-runner/test/fixtures/grok-profile-v14-identity.json",
+      "sha256": "420b603a313bc2e86334c6df9e923fdfd006a4d85a4a0d7787642b39c7882f0c",
+      "agent": "grok",
+      "version": 14,
+      "commandDigest": "sha256:3140bc190a025afa2f7380a3eb1a2d8aeecd24850ac69f82871847e78c3b17a0",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/copilot-profile-v88-kimi-foundation-81fbfb44-identity.json",
+      "originRevision": "81fbfb44cd4c652605ea581f8a10c42433cc34c3",
+      "originPath": "packages/fructa-runner/test/fixtures/copilot-profile-v88-identity.json",
+      "sha256": "54d1fcb4543afa1eb33080f6ce73f71ef60b40189d86ad2f97b0c3ac29f052e4",
+      "agent": "copilot",
+      "version": 88,
+      "commandDigest": "sha256:c2d118d467b6df6e174bbc9d9e86d1d573f5a5b9c4af57646c0e0a94ddc602e3",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/copilot-profile-v88-identity.json",
+      "originRevision": "0c70cedce9a803bdc201324528abb35e423e7cd0",
+      "originPath": "packages/fructa-runner/test/fixtures/copilot-profile-v88-identity.json",
+      "sha256": "fcf5f9e05e4d8391a18ce7896be815cfe2b4e946ce75e44a641d7092d34eea3b",
+      "agent": "copilot",
+      "version": 88,
+      "commandDigest": "sha256:f6496d9c5584e6de2dcc997dac798ae790e94f670593076af67126acc03e7e67",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/grok-profile-v15-kimi-foundation-81fbfb44-identity.json",
+      "originRevision": "81fbfb44cd4c652605ea581f8a10c42433cc34c3",
+      "originPath": "packages/fructa-runner/test/fixtures/grok-profile-v15-identity.json",
+      "sha256": "b2f8c9275630c8dce50e6fd5b1bc4cc33bfec9ae6bd8f23a6c542bd603d8109f",
+      "agent": "grok",
+      "version": 15,
+      "commandDigest": "sha256:99a7c5a38e3786fc08cc27e54902b0d36b07be15c61e3ca5645088c301c35067",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/grok-profile-v15-identity.json",
+      "originRevision": "0c70cedce9a803bdc201324528abb35e423e7cd0",
+      "originPath": "packages/fructa-runner/test/fixtures/grok-profile-v15-identity.json",
+      "sha256": "e9ef4d27c432f6d237edac2b5f6cb23015a9b3016be60526dcd94f16cab421c1",
+      "agent": "grok",
+      "version": 15,
+      "commandDigest": "sha256:658e6d41ce6fc7080aa6655d7a97121b3cae6214f2d4c074284d958b95bbe769",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/kimi-profile-v17-identity.json",
+      "originRevision": "2935b71c5d47152b7d2a9c593913390a14aea1e5",
+      "originPath": "packages/fructa-runner/test/fixtures/kimi-profile-v17-identity.json",
+      "sha256": "414c49942d57b0cc29ba06ef9a7155beb75cd901b61ad737315dc0483a467e3c",
+      "agent": "kimi",
+      "version": 17,
+      "commandDigest": "sha256:e3da3859ef3fe4904d2b917c2cbdde6181f4dbeb6480eba43d37614fb29ddd70",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/copilot-profile-v89-identity.json",
+      "originRevision": "59da15066acd2077b1161b06217acfbd11f8da04",
+      "originPath": "packages/fructa-runner/test/fixtures/copilot-profile-v89-identity.json",
+      "sha256": "ba9930bbe500c1e3dcf12af93228a3abc8e663afb75d412b423cb575a78cacdb",
+      "agent": "copilot",
+      "version": 89,
+      "commandDigest": "sha256:5e28552fd188a479268bb04db96595d4ff2809100176c936f91054f80304269a",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/copilot-profile-v89-cursor-cloud-qualification-historical-identity.json",
+      "originRevision": "42e9d3d710a2ef5b387f9bb29bf615973b4adba9",
+      "originPath": "packages/fructa-runner/test/fixtures/copilot-profile-v89-identity.json",
+      "sha256": "cb47ead842cce769ea97fc93fbed8df9024dfadc47a414ed9df5530c6d5a6bad",
+      "agent": "copilot",
+      "version": 89,
+      "commandDigest": "sha256:41014709e147b5b846ced264afeccaca8709305ea5428814d73a23d3ec3d758f",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/copilot-profile-v90-identity.json",
+      "originRevision": "59da15066acd2077b1161b06217acfbd11f8da04",
+      "originPath": "packages/fructa-runner/test/fixtures/copilot-profile-v90-identity.json",
+      "sha256": "022dd7fa307f802ad923a69d9e4887291c838b8973a5ca7777a00e3d2e59e371",
+      "agent": "copilot",
+      "version": 90,
+      "commandDigest": "sha256:af8d8d5bd69b3e1c353687ab0a2379bbf15dfc3e05107a944f21d8d6e7af771f",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/copilot-profile-v90-cursor-cloud-qualification-historical-identity.json",
+      "originRevision": "42e9d3d710a2ef5b387f9bb29bf615973b4adba9",
+      "originPath": "packages/fructa-runner/test/fixtures/copilot-profile-v90-identity.json",
+      "sha256": "2d841fecf7ffecd94f14da227933d68cc89c5313cdc6b54353fa2f32362c2102",
+      "agent": "copilot",
+      "version": 90,
+      "commandDigest": "sha256:a81f42a4ce57dee69488f4a7938775ab5ee0a8ffa5f5556fbc3a9b26cd23563b",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/grok-profile-v16-identity.json",
+      "originRevision": "59da15066acd2077b1161b06217acfbd11f8da04",
+      "originPath": "packages/fructa-runner/test/fixtures/grok-profile-v16-identity.json",
+      "sha256": "4f02a26849ca6c48fbbd89b148a50a504c1611ca05f5d5947d5d5dc0197d7158",
+      "agent": "grok",
+      "version": 16,
+      "commandDigest": "sha256:4d6b4c857ba6e63a3eb8c5c406280e4bd0164d3109c940918392c52868bb4263",
+      "launchAuthority": false
+    },
+    {
+      "path": "packages/fructa-runner/test/fixtures/grok-profile-v16-cursor-cloud-qualification-historical-identity.json",
+      "originRevision": "42e9d3d710a2ef5b387f9bb29bf615973b4adba9",
+      "originPath": "packages/fructa-runner/test/fixtures/grok-profile-v16-identity.json",
+      "sha256": "572b1159b1ac70b76046288ee5b4be8bb9b1b40a391c36ad7fac6aca65186ed6",
+      "agent": "grok",
+      "version": 16,
+      "commandDigest": "sha256:b7b300d0dc72006ae0017aaf8957c780180c6db9c2bfef54cba4bed6461a0c50",
+      "launchAuthority": false
+    }
+  ]
+}

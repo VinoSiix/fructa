@@ -1,0 +1,88 @@
+/* Route-scoped subset extracted from index.css. */
+.fructa-mermaid {
+  margin: 0.5rem 0;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 3px);
+  background-color: color-mix(in oklab, var(--accent) 35%, transparent);
+  overflow-x: auto;
+}
+
+.fructa-mermaid-interactive {
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.fructa-mermaid-interactive:hover,
+.fructa-mermaid-interactive:focus-visible {
+  border-color: color-mix(in oklab, var(--foreground) 25%, var(--border));
+}
+
+.fructa-mermaid-expand-hint {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 4px);
+  background-color: color-mix(in oklab, var(--background) 85%, transparent);
+  color: var(--muted-foreground);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+.fructa-mermaid-interactive:hover .fructa-mermaid-expand-hint,
+.fructa-mermaid-interactive:focus-visible .fructa-mermaid-expand-hint {
+  opacity: 1;
+  color: var(--foreground);
+}
+
+.fructa-mermaid-gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  max-width: 90vw;
+  max-height: 82vh;
+}
+
+.fructa-mermaid-gallery svg {
+  display: block;
+  width: min(82vw, 68rem);
+  max-width: 82vw !important;
+  max-height: 76vh;
+  height: auto;
+}
+
+.fructa-mermaid svg {
+  display: block;
+  width: max-content;
+  max-width: none;
+  min-width: 100%;
+  height: auto;
+}
+
+.fructa-mermaid-status {
+  margin: 0 0 0.45rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.fructa-mermaid-status-error {
+  color: var(--destructive);
+}
+
+.fructa-mermaid-source {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
